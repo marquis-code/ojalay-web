@@ -51,5 +51,16 @@ onMounted(load);
         <div v-else class="mt-4 rounded-xl bg-raised/40 p-6 text-center"><p class="text-xs font-semibold">No withdrawals yet</p><p class="mt-1 text-[10px] text-muted">Complete a paid booking, then request your first withdrawal.</p></div>
       </div>
     </div>
+
+    <div class="card overflow-hidden">
+      <div class="flex items-center justify-between border-b border-line p-5"><div><h2 class="font-display text-lg font-bold">Finance ledger</h2><p class="text-[11px] text-muted">Every earning, withdrawal hold, approval, payout and reversal is recorded.</p></div><span class="text-[10px] font-bold text-muted">{{ summary?.ledger?.length || 0 }} entries</span></div>
+      <div v-if="summary?.ledger?.length" class="divide-y divide-line">
+        <div v-for="entry in summary.ledger" :key="entry.id" class="flex items-center justify-between gap-3 px-5 py-3">
+          <div class="min-w-0"><p class="truncate text-xs font-semibold">{{ entry.description }}</p><p class="text-[10px] text-muted">{{ new Date(entry.createdAt).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' }) }} · {{ entry.type.replaceAll('_', ' ') }}</p></div>
+          <div class="text-right"><p class="text-xs font-bold" :class="entry.direction === 'credit' ? 'text-success' : 'text-danger'">{{ entry.direction === 'credit' ? '+' : '−' }}{{ formatNaira(entry.amountKobo) }}</p><p class="text-[9px] text-muted">Balance {{ formatNaira(entry.balanceAfterKobo) }}</p></div>
+        </div>
+      </div>
+      <div v-else class="p-8 text-center"><p class="text-xs font-semibold">No ledger entries yet</p><p class="mt-1 text-[10px] text-muted">Completed bookings and withdrawal requests will appear here.</p></div>
+    </div>
   </div>
 </template>

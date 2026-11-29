@@ -57,7 +57,7 @@ onMounted(load);
       <div v-if="summary?.ledger?.length" class="divide-y divide-line">
         <div v-for="entry in summary.ledger" :key="entry.id" class="flex items-center justify-between gap-3 px-5 py-3">
           <div class="min-w-0"><p class="truncate text-xs font-semibold">{{ entry.description }}</p><p class="text-[10px] text-muted">{{ new Date(entry.createdAt).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' }) }} · {{ entry.type.replaceAll('_', ' ') }}</p></div>
-          <div class="text-right"><p class="text-xs font-bold" :class="entry.direction === 'credit' ? 'text-success' : 'text-danger'">{{ entry.direction === 'credit' ? '+' : '−' }}{{ formatNaira(entry.amountKobo) }}</p><p class="text-[9px] text-muted">Balance {{ formatNaira(entry.balanceAfterKobo) }}</p></div>
+          <div class="text-right"><p class="text-xs font-bold" :class="entry.direction === 'credit' ? 'text-success' : 'text-danger'">{{ entry.direction === 'credit' ? '+' : '−' }}{{ formatNaira(entry.amountKobo) }}</p><p class="text-[9px] text-muted">{{ entry.direction === 'credit' ? 'Credited' : (entry.type === 'withdrawal_hold' ? 'Held for withdrawal' : 'Recorded') }}</p></div>
         </div>
       </div>
       <div v-else class="p-8 text-center"><p class="text-xs font-semibold">No ledger entries yet</p><p class="mt-1 text-[10px] text-muted">Completed bookings and withdrawal requests will appear here.</p></div>

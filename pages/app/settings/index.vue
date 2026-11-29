@@ -261,7 +261,7 @@ onMounted(async () => { if (!businessStore.context) await businessStore.load(); 
         <p class="mt-1 text-xs leading-relaxed text-muted">Used for product orders only. Service cancellation rules live under Availability.</p>
         <div class="mt-4"><BaseTextarea v-model="businessForm.orderPolicy" label="Returns, delivery and order cancellation policy" placeholder="Example: Orders can be cancelled before dispatch. Returns accepted within 48 hours if unused." /></div>
       </BaseCard>
-      <BaseCard v-if="isOwner" class="xl:order-3 xl:col-span-2">
+      <BaseCard v-if="isOwner" id="settlement-accounts" class="scroll-mt-24 xl:order-3 xl:col-span-2">
         <h2 class="font-display text-xl font-bold">Settlement accounts</h2>
         <p class="mt-1 max-w-2xl text-xs leading-relaxed text-muted">Where Ojaly should pay your business. Bank names and account names are verified through Paystack.</p>
         <div v-if="settlementAccounts.length" class="mt-5 grid gap-3 sm:grid-cols-2">

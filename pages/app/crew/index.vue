@@ -18,7 +18,7 @@ watch(date, load); onMounted(load);
     <PageHeader title="Crew check-ins" subtitle="Workers confirm the jobs they worked. Review before settling pay." eyebrow="People">
       <template #actions><BaseDatePicker v-model="date" aria-label="Crew check-in date" /><NuxtLink to="/app/payroll" class="inline-flex min-h-[38px] items-center rounded-xl bg-ink px-3 text-xs font-bold text-canvas">Settle crew</NuxtLink></template>
     </PageHeader>
-    <div class="card p-4"><p class="text-xs text-muted">Share each worker's check-in link from **Team & schedules → [worker] → Worker check-in link**. They confirm jobs on their phone; you approve here.</p></div>
+    <div class="card p-4"><p class="text-xs text-muted">Share each worker's check-in link from Team & schedules → [worker] → Worker check-in link. They confirm jobs on their phone; you approve here. Before settling, each worker needs per-service pay and bank details. <NuxtLink to="/app/team" class="font-bold text-brand-600">Set up team pay →</NuxtLink></p></div>
     <div v-if="loading" class="space-y-2"><div v-for="i in 3" :key="i" class="skeleton h-20 rounded-2xl" /></div>
     <div v-else-if="items.length" class="space-y-2">
       <article v-for="item in items" :key="item.id" class="card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">

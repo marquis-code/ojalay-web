@@ -64,7 +64,7 @@ onMounted(load);
 
     <div class="card border-brand-200 bg-brand-50/50 p-4">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div><p class="text-[9px] font-bold uppercase tracking-wider text-brand-600">END-OF-DAY CREW SETTLEMENT</p><h2 class="mt-1 font-display text-lg font-bold">One tap to pay today's crew.</h2><p class="mt-1 text-[11px] text-muted">The app totals every completed job, applies the 1-worker or 2-worker split, and creates a reviewable payroll draft.</p></div>
+        <div><p class="text-[9px] font-bold uppercase tracking-wider text-brand-600">END-OF-DAY CREW SETTLEMENT</p><h2 class="mt-1 font-display text-lg font-bold">One tap to pay today's crew.</h2><p class="mt-1 text-[11px] text-muted">The app totals every completed job, applies the 1-worker or 2-worker split, and creates a reviewable payroll draft. Each worker must be on per-service pay with bank details. <NuxtLink to="/app/team" class="font-bold text-brand-600">Set up team pay →</NuxtLink></p></div>
         <BaseButton class="shrink-0" :loading="saving" @click="settleToday"><Banknote class="h-4 w-4" /> Settle today's crew</BaseButton>
       </div>
     </div>

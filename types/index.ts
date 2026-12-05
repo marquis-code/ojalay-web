@@ -330,6 +330,7 @@ export interface Provider {
   bankAccountLast4?: string | null;
   earningsKobo?: number;
   paidEarningsKobo?: number;
+  crewToken?: string | null;
   hasBankDetails?: boolean;
 }
 export interface PublicProvider {

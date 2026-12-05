@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowUpRight, Download, Share2, Sparkles, TrendingUp } from 'lucide-vue-next';
+import { ArrowUpRight, Download, RefreshCw, Share2, Sparkles, TrendingUp } from 'lucide-vue-next';
 import { toPng } from 'html-to-image';
 import { formatNaira } from '~/utils/money';
 definePageMeta({ layout: 'app' });
@@ -10,6 +10,8 @@ const businessStore = useBusinessStore();
 const dashboard = useDashboard();
 const card = ref<HTMLElement | null>(null);
 const downloading = ref(false);
+const loading = computed(() => dashboard.loading.value);
+const loadError = computed(() => dashboard.error.value);
 const range = ref<'week' | 'month'>('week');
 const business = computed(() => businessStore.business);
 const summary = computed(() => dashboard.data.value?.summary);
@@ -38,13 +40,15 @@ watch(range, load);
 <template>
   <div class="mx-auto max-w-4xl space-y-5">
     <PageHeader title="Weekly report card" subtitle="A clean snapshot of the week you can post, send or keep." eyebrow="Reports">
-      <template #actions><BaseButton variant="outline" @click="share"><Share2 class="h-4 w-4" /> Share</BaseButton><BaseButton :loading="downloading" @click="download"><Download class="h-4 w-4" /> Download PNG</BaseButton></template>
+      <template #actions><BaseButton variant="outline" :loading="loading" @click="load"><RefreshCw class="h-4 w-4" /> Refresh</BaseButton><BaseButton variant="outline" @click="share"><Share2 class="h-4 w-4" /> Share</BaseButton><BaseButton :loading="downloading" @click="download"><Download class="h-4 w-4" /> Download PNG</BaseButton></template>
     </PageHeader>
     <div class="flex gap-2"><button v-for="r in [{ value: 'week', label: 'This week' }, { value: 'month', label: 'This month' }]" :key="r.value" type="button" class="rounded-full border px-3.5 py-2 text-[11px] font-bold" :class="range === r.value ? 'border-ink bg-ink text-canvas' : 'border-line bg-surface text-muted'" @click="range = r.value as 'week' | 'month'">{{ r.label }}</button></div>
 
-    <div ref="card" class="relative overflow-hidden rounded-[2rem] border-2 border-ink bg-[#F4F1E8] p-7 text-forest-900 shadow-chunky sm:p-9">
+    <div v-if="loadError" class="rounded-2xl border border-danger/20 bg-danger/5 p-4 text-sm text-danger">{{ loadError }} <button type="button" class="ml-2 font-bold underline" @click="load">Try again</button></div>
+    <div v-if="loading && !summary" class="grid gap-3 rounded-2xl border border-line bg-surface p-6 sm:grid-cols-4"><div v-for="i in 4" :key="i" class="skeleton h-20 rounded-xl" /></div>
+    <div v-else ref="card" class="relative overflow-hidden rounded-[2rem] border-2 border-ink bg-[#F4F1E8] p-7 text-forest-900 shadow-chunky sm:p-9">
       <div class="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#E8D26A]" />
-      <div class="relative flex items-start justify-between gap-4"><div><p class="text-[10px] font-bold uppercase tracking-[0.2em] text-forest-900/50">Ojaly business report</p><h2 class="mt-2 font-display text-3xl font-bold leading-none tracking-tight sm:text-4xl">{{ business?.name || 'Your business' }}</h2><p class="mt-1 text-xs font-semibold text-forest-900/50">{{ period }} · {{ dashboard.data.value?.range?.human || '' }}</p></div><div class="flex h-11 w-11 items-center justify-center rounded-xl bg-forest-900 text-[#F4F1E8]"><TrendingUp class="h-5 w-5" /></div></div>
+      <div class="relative flex items-start justify-between gap-4"><div><p class="text-[10px] font-bold uppercase tracking-[0.2em] text-forest-900/50">Ojaly business report</p><h2 class="mt-2 font-display text-3xl font-bold leading-none tracking-tight sm:text-4xl">{{ business?.name || 'Your business' }}</h2><p class="mt-1 text-xs font-semibold text-forest-900/50">{{ period }} · {{ dashboard.data.value?.range?.human || '' }}<span v-if="loading"> · updating…</span></p></div><div class="flex h-11 w-11 items-center justify-center rounded-xl bg-forest-900 text-[#F4F1E8]"><TrendingUp class="h-5 w-5" /></div></div>
       <div class="relative mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div class="rounded-2xl bg-white/70 p-4"><p class="text-[9px] font-bold uppercase tracking-wider text-forest-900/45">Revenue</p><p class="mt-1 font-display text-2xl font-bold">{{ formatNaira(summary?.revenueKobo) }}</p></div>
         <div class="rounded-2xl bg-forest-900 p-4 text-[#F4F1E8]"><p class="text-[9px] font-bold uppercase tracking-wider opacity-50">Real profit</p><p class="mt-1 font-display text-2xl font-bold">{{ formatNaira(summary?.profitKobo) }}</p></div>

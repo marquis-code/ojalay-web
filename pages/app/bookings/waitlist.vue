@@ -46,12 +46,12 @@ onMounted(load);
 <template>
   <div class="space-y-5">
     <NuxtLink to="/app/bookings" class="inline-flex items-center gap-1.5 text-xs font-semibold text-muted hover:text-ink"><ArrowLeft class="h-4 w-4" /> Back to appointments</NuxtLink>
-    <PageHeader title="Waitlist" subtitle="People who wanted a time you did not have. Notify them the moment a slot opens." eyebrow="Bookings" />
+    <PageHeader title="Waitlist" subtitle="A negotiation list, not a confirmed booking. These customers wanted a time you did not have — contact them to agree a new slot." eyebrow="Bookings" />
 
     <div class="grid gap-3 sm:grid-cols-3">
       <div class="card p-4"><p class="text-[10px] font-bold uppercase tracking-wider text-muted">Waiting</p><p class="mt-1 font-display text-2xl font-bold">{{ counts.waiting }}</p></div>
       <div class="card p-4"><p class="text-[10px] font-bold uppercase tracking-wider text-muted">Notified</p><p class="mt-1 font-display text-2xl font-bold text-success">{{ counts.notified }}</p></div>
-      <div class="card p-4"><p class="text-[10px] font-bold uppercase tracking-wider text-muted">How it works</p><p class="mt-1 text-xs leading-relaxed text-muted">When a client cancels, open this list and notify the closest match. They get the booking link by email and WhatsApp.</p></div>
+      <div class="card p-4"><p class="text-[10px] font-bold uppercase tracking-wider text-muted">How it works</p><p class="mt-1 text-xs leading-relaxed text-muted">Waitlist customers are not booked yet. Contact them to agree a time, then mark them Booked. Use Notify when a slot opens.</p></div>
     </div>
 
     <div class="flex flex-wrap gap-2"><button v-for="f in filters" :key="f.value" type="button" class="rounded-full border px-3.5 py-2 text-[11px] font-bold" :class="filter === f.value ? 'border-ink bg-ink text-canvas' : 'border-line bg-surface text-muted'" @click="filter = f.value">{{ f.label }}</button></div>

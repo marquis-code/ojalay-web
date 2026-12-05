@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowLeft, ArrowRight, Banknote, CalendarDays, CalendarRange, Check, Clock3, Copy, ExternalLink, Landmark, MessageCircle, MoreHorizontal, Plus, Repeat2, Settings2, UserRound, Users, UserX, X } from 'lucide-vue-next';
+import { ArrowLeft, ArrowRight, Banknote, CalendarDays, CalendarRange, Check, Clock3, Copy, ExternalLink, Landmark, MessageCircle, MoreHorizontal, Phone, Plus, Repeat2, Settings2, UserRound, Users, UserX, X } from 'lucide-vue-next';
 import { formatNaira } from '~/utils/money';
 import { whatsappLink } from '~/utils/phone';
 import type { Booking } from '~/types';
@@ -138,6 +138,14 @@ async function cancelBooking(id: string) {
   catch (error) { toast.error((error as Error).message); }
   finally { busy.value = false; }
 }
+function jobDetails(booking: Booking) {
+  const where = [booking.location, booking.roomNumber ? `Room ${booking.roomNumber.replace(/^room\s*/i, '')}` : ''].filter(Boolean).join(' · ') || 'No location';
+  return `Job ticket · ${booking.bookingNumber}\nCustomer: ${booking.customerName}\nPhone: ${booking.customerPhone}\nService: ${booking.serviceName}${booking.quantity && booking.quantity > 1 ? ` × ${booking.quantity} ${booking.quantityLabel || 'units'}` : ''}\nWhen: ${new Date(booking.startAt).toLocaleString('en-NG')}\nWhere: ${where}\nNotes: ${booking.notes || 'None'}`;
+}
+async function copyJobDetails(booking: Booking) {
+  try { await navigator.clipboard.writeText(jobDetails(booking)); toast.success('Job ticket copied.'); }
+  catch { toast.error('Could not copy job ticket.'); }
+}
 function waCustomer(booking: Booking) {
   const when = new Date(booking.startAt).toLocaleString('en-NG', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
   return whatsappLink(booking.customerPhone, `Hi ${booking.customerName.split(' ')[0]}! This is a reminder about your ${booking.serviceName} with ${booking.providerName} on ${when}. Reference: ${booking.bookingNumber}.`);
@@ -248,7 +256,7 @@ onMounted(async () => {
           </div>
           <div class="rounded-2xl bg-raised/50 p-3" :class="!selected.location && (!selected.quantity || selected.quantity <= 1) ? 'col-span-2' : ''">
             <p class="text-[10px] font-bold uppercase tracking-wider text-muted">Client Phone</p>
-            <p class="mt-1 truncate font-bold text-ink">{{ selected.customerPhone }}</p>
+            <a :href="`tel:${selected.customerPhone}`" class="mt-1 block truncate font-bold text-brand-600 hover:underline">{{ selected.customerPhone }}</a>
           </div>
           <div v-if="selected.location || selected.roomNumber" class="rounded-2xl bg-raised/50 p-3">
             <p class="text-[10px] font-bold uppercase tracking-wider text-muted">Location & Room</p>
@@ -411,6 +419,23 @@ onMounted(async () => {
               <MessageCircle class="h-4 w-4 text-[#25D366]" />
               <span>WhatsApp</span>
             </a>
+
+            <a
+              :href="`tel:${selected.customerPhone}`"
+              class="flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-line bg-surface px-3 text-xs font-bold transition hover:bg-raised active:scale-[0.98]"
+            >
+              <Phone class="h-4 w-4 text-brand-600" />
+              <span>Call customer</span>
+            </a>
+
+            <button
+              type="button"
+              class="flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-line bg-surface px-3 text-xs font-bold transition hover:bg-raised active:scale-[0.98]"
+              @click="copyJobDetails(selected)"
+            >
+              <Copy class="h-4 w-4 text-muted" />
+              <span>Copy job ticket</span>
+            </button>
 
             <!-- Reschedule -->
             <BaseButton

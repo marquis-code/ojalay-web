@@ -99,13 +99,17 @@ onMounted(loadAll);
         <StatCard label="Bookings" :value="appointments.metrics.value?.summary.bookings || 0" format="number" tone="accent" :hint="`${appointments.metrics.value?.summary.completed || 0} completed · ${appointments.metrics.value?.summary.pending || 0} pending`">
           <NuxtLink to="/app/bookings" class="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-forest-900">Open calendar <ArrowUpRight class="h-3 w-3" /></NuxtLink>
         </StatCard>
-        <StatCard label="Service revenue" :value="appointments.metrics.value?.summary.revenueKobo || 0" :hint="`${appointments.metrics.value?.summary.completed || 0} completed bookings`" />
+        <StatCard label="Service revenue" :value="appointments.metrics.value?.summary.revenueKobo || 0" :hint="`${appointments.metrics.value?.summary.completed || 0} completed · recognized after completion`" />
         <StatCard label="Collected online" :value="appointments.metrics.value?.summary.collectedKobo || 0" tone="dark" :hint="`${appointments.metrics.value?.summary.marketplaceBookings || 0} marketplace · ${appointments.metrics.value?.summary.waitlistCount || 0} paid waitlist`">
           <NuxtLink to="/app/bookings" class="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-accent">Payments <ArrowUpRight class="h-3 w-3" /></NuxtLink>
         </StatCard>
         <StatCard label="Appointments today" :value="appointments.summary.today" format="number" :hint="`${appointments.summary.upcoming} upcoming · ${appointments.summary.pending} to confirm`">
           <NuxtLink to="/app/bookings" class="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-brand-600">View schedule <ArrowUpRight class="h-3 w-3" /></NuxtLink>
         </StatCard>
+      </div>
+      <div v-if="isServiceMode && (appointments.metrics.value?.summary.needsCompletionCount || 0) > 0" class="flex flex-col gap-2 rounded-2xl border border-warning/25 bg-warning/5 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div><p class="text-sm font-bold text-ink">{{ appointments.metrics.value?.summary.needsCompletionCount }} paid appointment{{ appointments.metrics.value?.summary.needsCompletionCount === 1 ? '' : 's' }} still need to be completed</p><p class="mt-0.5 text-[11px] text-muted">Revenue, receipts and worker pay update only when you mark them completed or no-show.</p></div>
+        <NuxtLink to="/app/bookings/all" class="shrink-0 rounded-xl bg-ink px-4 py-2 text-center text-[11px] font-bold text-canvas">Review bookings</NuxtLink>
       </div>
       <div v-else class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" data-tour="dashboard-stats">
         <StatCard label="Revenue" :value="summary.revenueKobo" :change="summary.comparison.revenuePercent" :hint="`${summary.salesCount} sale${summary.salesCount === 1 ? '' : 's'} · ${dashboard.data.value?.range.label}`" />

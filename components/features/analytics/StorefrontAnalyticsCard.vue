@@ -26,10 +26,10 @@ onMounted(() => { void load(); });
 
     <div v-if="loading && !data" class="mt-4 grid grid-cols-3 gap-2"><div v-for="i in 3" :key="i" class="skeleton h-20 rounded-xl" /></div>
     <template v-else-if="data">
-      <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+      <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
         <div class="rounded-xl bg-forest-900 p-3 text-white"><div class="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-wider text-white/60"><Users class="h-3 w-3" /> Unique visitors</div><p class="mt-1 font-display text-2xl font-bold">{{ data.totals.visitors.toLocaleString() }}</p><p v-if="change !== null" class="mt-0.5 flex items-center gap-1 text-[9px] font-bold" :class="change >= 0 ? 'text-brand-300' : 'text-warning'"><TrendingUp v-if="change >= 0" class="h-3 w-3" /><TrendingDown v-else class="h-3 w-3" />{{ change >= 0 ? '+' : '' }}{{ change }}% vs previous</p></div>
         <div class="rounded-xl border border-line bg-surface p-3"><div class="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-wider text-muted"><MousePointerClick class="h-3 w-3" /> Page visits</div><p class="mt-1 font-display text-2xl font-bold">{{ data.totals.visits.toLocaleString() }}</p><p class="mt-0.5 text-[9px] text-muted">{{ data.range.days === 1 ? 'Today' : `Last ${data.range.days} days` }}</p></div>
-        <div class="rounded-xl border border-line bg-surface p-3"><div class="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-wider text-muted"><Eye class="h-3 w-3" /> Today</div><p class="mt-1 font-display text-2xl font-bold">{{ data.totals.todayVisitors.toLocaleString() }}</p><p class="mt-0.5 text-[9px] text-muted">{{ data.totals.todayVisits }} page visit{{ data.totals.todayVisits === 1 ? '' : 's' }}</p></div>
+        <div class="rounded-xl border border-line bg-surface p-3"><div class="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-wider text-muted"><Eye class="h-3 w-3" /> Today</div><p class="mt-1 font-display text-2xl font-bold">{{ data.totals.todayVisitors.toLocaleString() }}</p><p class="mt-0.5 text-[9px] text-muted">{{ data.totals.todayVisits }} page visit{{ data.totals.todayVisits === 1 ? '' : 's' }}</p></div><div class="rounded-xl border border-line bg-surface p-3"><div class="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-wider text-muted"><MousePointerClick class="h-3 w-3" /> Bookings</div><p class="mt-1 font-display text-2xl font-bold">{{ data.totals.bookings.toLocaleString() }}</p><p class="mt-0.5 text-[9px] text-muted">{{ data.totals.conversionPercent }}% of unique visitors</p></div>
       </div>
 
       <div class="mt-4 flex h-16 items-end gap-1" :aria-label="`Daily storefront traffic for the last ${data.range.days} days`">
@@ -48,7 +48,7 @@ onMounted(() => { void load(); });
       </template>
 
       <div class="mt-4 flex items-center justify-between gap-2 border-t border-line pt-3">
-        <p class="text-[9px] text-muted">Unique visitors are counted per device. Bots and link-preview crawlers are excluded.</p>
+        <p class="text-[9px] text-muted">Unique visitors are counted per device; bots and link-preview crawlers are excluded. Bookings are only storefront bookings in this period.</p>
         <NuxtLink v-if="compact" to="/app/website#website-analytics" class="inline-flex shrink-0 items-center gap-1 text-[10px] font-bold text-brand-600">See details <ArrowUpRight class="h-3 w-3" /></NuxtLink>
       </div>
       <p v-if="error" class="mt-2 text-[10px] text-danger">{{ error }}</p>

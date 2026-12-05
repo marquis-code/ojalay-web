@@ -32,6 +32,15 @@ const totalPaid = computed(() => runs.value.filter((r) => r.status === 'paid').r
 const pendingTotal = computed(() => runs.value.filter((r) => ['draft', 'approved', 'processing', 'partially_paid'].includes(r.status)).reduce((sum, r) => sum + r.totalKobo, 0));
 const statusTone: Record<string, string> = { draft: 'neutral', approved: 'warning', processing: 'brand', partially_paid: 'warning', paid: 'success', cancelled: 'danger' };
 async function createRun() { try { const run = await generate(frequency.value, period.value); selected.value = run; toast.success('Payroll draft created. Review and approve it.'); } catch (error) { toast.error((error as Error).message); } }
+async function settleToday() {
+  frequency.value = 'per_service';
+  period.value = new Date().toISOString().slice(0, 10);
+  try {
+    const run = await generate('per_service', period.value);
+    selected.value = run;
+    toast.success('Today\'s crew settlement is ready. Review the split and approve it.');
+  } catch (error) { toast.error((error as Error).message); }
+}
 function openAdjust(item: PayrollItem) { adjustItem.value = item; adjust.adjustment = String(item.adjustmentKobo / 100 || ''); adjust.deduction = String(item.deductionKobo / 100 || ''); adjust.note = item.note || ''; adjustOpen.value = true; }
 async function saveAdjust() { if (!activeRun.value || !adjustItem.value) return; try { await updateItem(activeRun.value.id, adjustItem.value.providerId, { adjustmentKobo: Math.round(Number(adjust.adjustment || 0) * 100), deductionKobo: Math.round(Number(adjust.deduction || 0) * 100), note: adjust.note }); adjustOpen.value = false; toast.success('Payroll item updated.'); } catch (error) { toast.error((error as Error).message); } }
 async function approveRun() { if (!activeRun.value) return; try { await approve(activeRun.value.id); toast.success('Payroll approved. You can now release payment.'); } catch (error) { toast.error((error as Error).message); } }
@@ -51,6 +60,13 @@ onMounted(load);
       <div class="card p-4"><p class="text-[10px] font-bold uppercase tracking-wider text-muted">Runs</p><p class="mt-1 font-display text-2xl font-bold">{{ runs.length }}</p><p class="text-[11px] text-muted">payroll periods</p></div>
       <div class="card p-4"><p class="text-[10px] font-bold uppercase tracking-wider text-muted">Awaiting release</p><p class="mt-1 font-display text-2xl font-bold text-warning">{{ formatNaira(pendingTotal) }}</p><p class="text-[11px] text-muted">draft, approved or processing</p></div>
       <div class="card p-4"><p class="text-[10px] font-bold uppercase tracking-wider text-muted">Paid</p><p class="mt-1 font-display text-2xl font-bold text-success">{{ formatNaira(totalPaid) }}</p><p class="text-[11px] text-muted">through Paystack</p></div>
+    </div>
+
+    <div class="card border-brand-200 bg-brand-50/50 p-4">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div><p class="text-[9px] font-bold uppercase tracking-wider text-brand-600">END-OF-DAY CREW SETTLEMENT</p><h2 class="mt-1 font-display text-lg font-bold">One tap to pay today's crew.</h2><p class="mt-1 text-[11px] text-muted">The app totals every completed job, applies the 1-worker or 2-worker split, and creates a reviewable payroll draft.</p></div>
+        <BaseButton class="shrink-0" :loading="saving" @click="settleToday"><Banknote class="h-4 w-4" /> Settle today's crew</BaseButton>
+      </div>
     </div>
 
     <div class="card p-4">

@@ -560,7 +560,7 @@ export interface BookingMetrics {
   range: { preset: string; from: string; to: string; label: string; human: string };
   summary: {
     bookings: number; completed: number; pending: number; cancelled: number; noShows: number;
-    revenueKobo: number; collectedKobo: number; waitlistKobo: number; waitlistCount: number; marketplaceBookings: number; marketplaceRevenueKobo: number;
+    revenueKobo: number; collectedKobo: number; waitlistKobo: number; waitlistCount: number; needsCompletionCount: number; marketplaceBookings: number; marketplaceRevenueKobo: number;
     repeatCustomers: number; noShowRate: number;
   };
   topServices: { name: string; bookings: number; revenueKobo: number }[];
@@ -642,7 +642,7 @@ export interface StorefrontAnalyticsDay { date: string; label: string; visitors:
 export interface StorefrontAnalyticsGroup { key: string; visits: number; visitors: number; }
 export interface StorefrontAnalytics {
   range: StorefrontAnalyticsRange;
-  totals: { visitors: number; visits: number; todayVisitors: number; todayVisits: number };
+  totals: { visitors: number; visits: number; todayVisitors: number; todayVisits: number; bookings: number; conversionPercent: number };
   comparison: { visitorsPercent: number | null; visitsPercent: number | null };
   daily: StorefrontAnalyticsDay[];
   sources: StorefrontAnalyticsGroup[];

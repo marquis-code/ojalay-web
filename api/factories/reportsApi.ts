@@ -12,5 +12,8 @@ class ReportsApi extends BaseApi {
   downloadPdf(params: { range?: string; from?: string; to?: string } = {}): Promise<Blob> {
     return this.downloadBlob('/export/pdf', params as Record<string, unknown>);
   }
+  downloadCardPdf(params: { range?: string; from?: string; to?: string } = {}): Promise<Blob> {
+    return this.downloadBlob('/export/card-pdf', params as Record<string, unknown>);
+  }
 }
 export const reportsApi = new ReportsApi();

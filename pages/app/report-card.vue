@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowUpRight, Download, RefreshCw, Share2, Sparkles, TrendingUp } from 'lucide-vue-next';
+import { ArrowUpRight, Download, FileDown, RefreshCw, Share2, Sparkles, TrendingUp } from 'lucide-vue-next';
 import { toPng } from 'html-to-image';
 import { formatNaira } from '~/utils/money';
 definePageMeta({ layout: 'app' });
@@ -10,6 +10,7 @@ const businessStore = useBusinessStore();
 const dashboard = useDashboard();
 const card = ref<HTMLElement | null>(null);
 const downloading = ref(false);
+const pdfLoading = ref(false);
 const loading = computed(() => dashboard.loading.value);
 const loadError = computed(() => dashboard.error.value);
 const range = ref<'week' | 'month'>('week');
@@ -28,6 +29,12 @@ async function download() {
   } catch (error) { toast.error((error as Error).message); }
   finally { downloading.value = false; }
 }
+async function downloadPdf() {
+  pdfLoading.value = true;
+  try { await dashboard.exportCardPdf(); toast.success('Professional PDF report downloaded.'); }
+  catch (error) { toast.error((error as Error).message); }
+  finally { pdfLoading.value = false; }
+}
 async function share() {
   const text = `${business.value?.name || 'My business'} — ${period.value}: ${formatNaira(summary.value?.revenueKobo)} revenue, ${formatNaira(summary.value?.profitKobo)} profit, ${summary.value?.salesCount || 0} sales. Powered by Ojaly.`;
   if (navigator.share) { try { await navigator.share({ title: 'My business report', text }); return; } catch { /* dismissed */ } }
@@ -40,7 +47,7 @@ watch(range, load);
 <template>
   <div class="mx-auto max-w-4xl space-y-5">
     <PageHeader title="Weekly report card" subtitle="A clean snapshot of the week you can post, send or keep." eyebrow="Reports">
-      <template #actions><BaseButton variant="outline" :loading="loading" @click="load"><RefreshCw class="h-4 w-4" /> Refresh</BaseButton><BaseButton variant="outline" @click="share"><Share2 class="h-4 w-4" /> Share</BaseButton><BaseButton :loading="downloading" @click="download"><Download class="h-4 w-4" /> Download PNG</BaseButton></template>
+      <template #actions><BaseButton variant="outline" :loading="loading" @click="load"><RefreshCw class="h-4 w-4" /> Refresh</BaseButton><BaseButton variant="outline" @click="share"><Share2 class="h-4 w-4" /> Share</BaseButton><BaseButton :loading="pdfLoading" @click="downloadPdf"><FileDown class="h-4 w-4" /> Download PDF</BaseButton><BaseButton variant="outline" :loading="downloading" @click="download"><Download class="h-4 w-4" /> PNG</BaseButton></template>
     </PageHeader>
     <div class="flex gap-2"><button v-for="r in [{ value: 'week', label: 'This week' }, { value: 'month', label: 'This month' }]" :key="r.value" type="button" class="rounded-full border px-3.5 py-2 text-[11px] font-bold" :class="range === r.value ? 'border-ink bg-ink text-canvas' : 'border-line bg-surface text-muted'" @click="range = r.value as 'week' | 'month'">{{ r.label }}</button></div>
 

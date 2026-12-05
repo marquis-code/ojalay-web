@@ -33,5 +33,12 @@ export function useDashboard() {
       downloadBlob(blob, `ojaly-report-${new Date().toISOString().slice(0, 10)}.pdf`);
     } finally { exporting.value = false; }
   }
-  return { data, loading, exporting, error, range, customFrom, customTo, load, exportCsv, exportPdf };
+  async function exportCardPdf() {
+    exporting.value = true;
+    try {
+      const blob = await reportsApi.downloadCardPdf({ range: range.value, ...(range.value === 'custom' ? { from: customFrom.value, to: customTo.value } : {}) });
+      downloadBlob(blob, `ojaly-report-card-${new Date().toISOString().slice(0, 10)}.pdf`);
+    } finally { exporting.value = false; }
+  }
+  return { data, loading, exporting, error, range, customFrom, customTo, load, exportCsv, exportPdf, exportCardPdf };
 }

@@ -29,10 +29,11 @@ const summary = computed(() => dashboard.data.value?.summary);
 const capabilities = computed(() => dashboard.data.value?.capabilities);
 
 async function loadAll() {
-  await dashboard.load(dashboard.range.value);
-  if (dashboard.data.value?.summary.salesCount) await markProfitSeen();
-  if (businessStore.business?.businessMode !== 'services') await products.loadExtras();
-  if (isServiceMode.value) await Promise.all([appointments.load(), appointments.loadMetrics(dashboard.range.value)]);
+  await Promise.all([
+    dashboard.load(dashboard.range.value),
+    isServiceMode.value ? Promise.all([appointments.load(), appointments.loadMetrics(dashboard.range.value)]) : products.loadExtras(),
+  ]);
+  if (dashboard.data.value?.summary.salesCount) void markProfitSeen();
 }
 async function chooseRange(key: string) {
   if (key === 'custom') { customOpen.value = true; return; }

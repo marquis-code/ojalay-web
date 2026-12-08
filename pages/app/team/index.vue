@@ -83,7 +83,7 @@ async function save() {
     const payload = {
       name: form.name.trim(), title: form.title.trim(), bio: form.bio.trim(),
       email: form.email || null, phone: form.phone || null, avatarUrl: form.avatarUrl || null,
-      color: form.color, isBookable: form.isBookable, isActive: form.isActive,
+      color: form.color, isBookable: form.isBookable, ...(editing.value ? { isActive: form.isActive } : {}),
       weeklySchedule: form.weeklySchedule.map((d) => ({ day: d.day, isWorking: d.isWorking, start: d.start, end: d.end, breaks: d.breakStart && d.breakEnd ? [{ start: d.breakStart, end: d.breakEnd }] : [] })),
       timeOff: form.timeOff.filter((t) => t.startAt && t.endAt).map((t) => ({ startAt: `${t.startAt}T00:00:00+01:00`, endAt: `${t.endAt}T23:59:59+01:00`, reason: t.reason })),
       salaryEnabled: form.salaryEnabled, payFrequency: form.payFrequency, payRateKobo: Math.round(Number(form.payRate.replace(/[^0-9.]/g, '')) * 100),

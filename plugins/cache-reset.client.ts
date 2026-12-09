@@ -2,7 +2,7 @@
  * Removes pre-rebrand service-worker caches once per release.
  * The version is intentionally bumped with each deploy.
  */
-const BUILD_ID = 'ojaly-2026-10-28-carousel-v2';
+const BUILD_ID = 'ojaly-2026-12-09-payroll-fix-v116';
 const STORAGE_KEY = 'ojaly:build';
 
 export default defineNuxtPlugin(() => {

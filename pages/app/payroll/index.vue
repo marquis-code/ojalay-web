@@ -7,7 +7,14 @@ useSeoMeta({ title: 'Payroll' });
 const toast = useToast();
 const { runs, selected, loading, saving, load, generate, updateItem, approve, pay, verify, cancel } = usePayroll();
 const frequency = ref<'daily' | 'weekly' | 'monthly' | 'per_service'>('monthly');
-const period = ref(new Date().toISOString().slice(0, 7));
+const perServiceScope = ref<'day' | 'month'>('day');
+function lagosDate() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Lagos', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+function lagosMonth() {
+  return lagosDate().slice(0, 7);
+}
+const period = ref(lagosMonth());
 const monthOptions = computed(() => {
   const out: { value: string; label: string }[] = [];
   for (let i = 0; i < 6; i++) {
@@ -17,9 +24,10 @@ const monthOptions = computed(() => {
   }
   return out;
 });
-const usesDate = computed(() => frequency.value === 'daily' || frequency.value === 'weekly');
-watch(frequency, () => { period.value = usesDate.value ? new Date().toISOString().slice(0, 10) : new Date().toISOString().slice(0, 7); });
+const usesDate = computed(() => frequency.value === 'daily' || frequency.value === 'weekly' || (frequency.value === 'per_service' && perServiceScope.value === 'day'));
+watch([frequency, perServiceScope], () => { period.value = usesDate.value ? lagosDate() : lagosMonth(); });
 function periodLabel(run: { period: string; frequency?: string; periodStart?: string }) {
+  if (/^\d{4}-(0[1-9]|1[0-2])$/.test(run.period) && run.periodStart) return new Date(run.periodStart).toLocaleDateString('en-NG', { month: 'long', year: 'numeric' });
   if (run.periodStart) return new Date(run.periodStart).toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' });
   return run.period;
 }
@@ -33,8 +41,11 @@ const pendingTotal = computed(() => runs.value.filter((r) => ['draft', 'approved
 const statusTone: Record<string, string> = { draft: 'neutral', approved: 'warning', processing: 'brand', partially_paid: 'warning', paid: 'success', cancelled: 'danger' };
 async function createRun() { try { const run = await generate(frequency.value, period.value); selected.value = run; toast.success('Payroll draft created. Review and approve it.'); } catch (error) { toast.error((error as Error).message); } }
 async function settleToday() {
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Lagos', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const today = lagosDate();
   frequency.value = 'per_service';
+  perServiceScope.value = 'day';
+  await nextTick();
+  period.value = today;
   try {
     const run = await generate('per_service', today);
     selected.value = run;
@@ -72,7 +83,7 @@ onMounted(load);
     <div class="card p-4">
       <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div><h2 class="font-display text-lg font-bold">Start a payroll run</h2><p class="mt-1 text-xs text-muted">Daily, weekly, monthly or per completed service. Job completion is counted from appointments in the selected period.</p></div>
-        <div class="flex flex-col gap-2 sm:flex-row"><BaseSelect v-model="frequency" :options="[{ value: 'daily', label: 'Daily' }, { value: 'weekly', label: 'Weekly' }, { value: 'monthly', label: 'Monthly' }, { value: 'per_service', label: 'Per completed service' }]" aria-label="Pay frequency" class="!w-48" /><BaseDatePicker v-if="usesDate" v-model="period" aria-label="Payroll period date" /><BaseSelect v-else v-model="period" :options="monthOptions" aria-label="Payroll month" /><BaseButton :loading="saving" @click="createRun"><Banknote class="h-4 w-4" /> Generate draft</BaseButton></div>
+        <div class="flex flex-col gap-2 sm:flex-row"><BaseSelect v-model="frequency" :options="[{ value: 'daily', label: 'Daily' }, { value: 'weekly', label: 'Weekly' }, { value: 'monthly', label: 'Monthly' }, { value: 'per_service', label: 'Per completed service' }]" aria-label="Pay frequency" class="!w-48" /><BaseSelect v-if="frequency === 'per_service'" v-model="perServiceScope" :options="[{ value: 'day', label: 'Single day' }, { value: 'month', label: 'Full month' }]" aria-label="Per-service period type" class="!w-36" /><BaseDatePicker v-if="usesDate" v-model="period" aria-label="Payroll period date" /><BaseSelect v-else v-model="period" :options="monthOptions" aria-label="Payroll month" /><BaseButton :loading="saving" @click="createRun"><Banknote class="h-4 w-4" /> Generate draft</BaseButton></div>
       </div>
     </div>
 
@@ -95,7 +106,7 @@ onMounted(load);
           <div class="divide-y divide-line">
             <div v-for="item in activeRun.items" :key="item.providerId" class="p-4">
               <div class="flex flex-wrap items-start justify-between gap-3"><div class="min-w-0"><p class="text-sm font-bold">{{ item.providerName }}</p><p class="mt-0.5 text-[10px] text-muted">{{ item.completedJobs }} completed of {{ item.assignedJobs }} assigned · {{ item.completionRate }}% completion</p></div><div class="text-right"><p class="font-display text-xl font-bold">{{ formatNaira(item.netKobo) }}</p><BaseBadge :variant="item.status === 'paid' ? 'success' : item.status === 'failed' ? 'danger' : item.status === 'processing' ? 'brand' : 'neutral'">{{ item.status }}</BaseBadge></div></div>
-              <div class="mt-3 grid grid-cols-2 gap-2 text-[10px] sm:grid-cols-4"><div class="rounded-lg bg-raised/50 p-2"><p class="text-muted">Rate</p><p class="mt-0.5 font-bold">{{ formatNaira(item.payRateKobo || item.monthlySalaryKobo) }}</p></div><div class="rounded-lg bg-raised/50 p-2"><p class="text-muted">Gross</p><p class="mt-0.5 font-bold">{{ formatNaira(item.grossKobo || item.monthlySalaryKobo) }}</p></div><div class="rounded-lg bg-raised/50 p-2"><p class="text-muted">Adjustment / deduction</p><p class="mt-0.5 font-bold">{{ formatNaira(item.adjustmentKobo) }} / -{{ formatNaira(item.deductionKobo) }}</p></div><div class="rounded-lg bg-raised/50 p-2"><p class="text-muted">Reference</p><p class="mt-0.5 truncate font-mono text-[9px]">{{ item.transferReference || '—' }}</p></div></div><p v-if="activeRun.frequency === 'per_service'" class="mt-2 text-[10px] text-muted">{{ item.units || 0 }} completed service{{ item.units === 1 ? '' : 's' }} × {{ formatNaira(item.payRateKobo || 0) }}</p>
+              <div class="mt-3 grid grid-cols-2 gap-2 text-[10px] sm:grid-cols-4"><div class="rounded-lg bg-raised/50 p-2"><p class="text-muted">Rate</p><p class="mt-0.5 font-bold">{{ formatNaira(item.payRateKobo || item.monthlySalaryKobo) }}</p></div><div class="rounded-lg bg-raised/50 p-2"><p class="text-muted">Gross</p><p class="mt-0.5 font-bold">{{ formatNaira(item.grossKobo || item.monthlySalaryKobo) }}</p></div><div class="rounded-lg bg-raised/50 p-2"><p class="text-muted">Adjustment / deduction</p><p class="mt-0.5 font-bold">{{ formatNaira(item.adjustmentKobo) }} / -{{ formatNaira(item.deductionKobo) }}</p></div><div class="rounded-lg bg-raised/50 p-2"><p class="text-muted">Reference</p><p class="mt-0.5 truncate font-mono text-[9px]">{{ item.transferReference || '—' }}</p></div></div><p v-if="activeRun.frequency === 'per_service'" class="mt-2 text-[10px] text-muted"><template v-if="item.payRateKobo && item.grossKobo === (item.units || 0) * item.payRateKobo">{{ item.units || 0 }} completed service{{ item.units === 1 ? '' : 's' }} × {{ formatNaira(item.payRateKobo || 0) }}</template><template v-else>{{ item.units || 0 }} completed service{{ item.units === 1 ? '' : 's' }} · {{ formatNaira(item.grossKobo || 0) }} from booking splits</template></p>
               <p v-if="item.note" class="mt-2 text-[11px] text-muted">{{ item.note }}</p>
               <p v-if="item.failureReason" class="mt-2 rounded-lg bg-danger/5 p-2 text-[10px] text-danger">{{ item.failureReason }}</p>
               <div class="mt-2 flex justify-end"><button v-if="['draft', 'approved'].includes(activeRun.status)" type="button" class="text-[10px] font-bold text-brand-600" @click="openAdjust(item)">Adjust pay</button></div>

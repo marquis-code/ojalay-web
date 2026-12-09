@@ -57,7 +57,9 @@ export default defineNuxtConfig({
   tailwindcss: { cssPath: '~/assets/css/main.css', configPath: '~/tailwind.config.ts', viewer: false },
   routeRules: {
     '/': { headers: { 'Cache-Control': 'no-store, max-age=0, must-revalidate' } },
-    '/app/**': { ssr: false, headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/sw.js': { headers: { 'Cache-Control': 'no-store, max-age=0, must-revalidate' } },
+    '/version.json': { headers: { 'Cache-Control': 'no-store, max-age=0, must-revalidate' } },
+    '/app/**': { ssr: false, headers: { 'Cache-Control': 'no-store, max-age=0, must-revalidate', 'X-Robots-Tag': 'noindex, nofollow' } },
     '/receipt/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
     '/invoice/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
     '/order/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },

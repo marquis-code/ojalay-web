@@ -33,10 +33,10 @@ const pendingTotal = computed(() => runs.value.filter((r) => ['draft', 'approved
 const statusTone: Record<string, string> = { draft: 'neutral', approved: 'warning', processing: 'brand', partially_paid: 'warning', paid: 'success', cancelled: 'danger' };
 async function createRun() { try { const run = await generate(frequency.value, period.value); selected.value = run; toast.success('Payroll draft created. Review and approve it.'); } catch (error) { toast.error((error as Error).message); } }
 async function settleToday() {
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Lagos', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   frequency.value = 'per_service';
-  period.value = new Date().toISOString().slice(0, 10);
   try {
-    const run = await generate('per_service', period.value);
+    const run = await generate('per_service', today);
     selected.value = run;
     toast.success('Today\'s crew settlement is ready. Review the split and approve it.');
   } catch (error) { toast.error((error as Error).message); }

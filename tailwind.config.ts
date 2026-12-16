@@ -60,7 +60,7 @@ export default <Partial<Config>>{
         'display-lg': ['clamp(2.4rem,5vw,4rem)', { lineHeight: '0.95', letterSpacing: '-0.05em', fontWeight: '700' }],
         'display-md': ['clamp(1.9rem,3.5vw,2.75rem)', { lineHeight: '1', letterSpacing: '-0.04em', fontWeight: '700' }],
         'display-sm': ['1.6rem', { lineHeight: '1.1', letterSpacing: '-0.03em', fontWeight: '700' }],
-        'stat': ['clamp(2rem,4vw,3rem)', { lineHeight: '1', letterSpacing: '-0.04em', fontWeight: '700' }],
+        'stat': ['clamp(1.5rem,2.1vw,2rem)', { lineHeight: '1.05', letterSpacing: '-0.035em', fontWeight: '700' }],
       },
       borderRadius: { '4xl': '2rem', '5xl': '2.75rem' },
       boxShadow: {

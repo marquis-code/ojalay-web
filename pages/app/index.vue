@@ -64,7 +64,7 @@ onMounted(loadAll);
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <p class="eyebrow">{{ todayLabel }}</p>
-        <h1 class="mt-1 font-display text-3xl font-bold tracking-tight sm:text-4xl">{{ greeting() }}, {{ auth.displayName }}.</h1>
+        <h1 class="mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl">{{ greeting() }}, {{ auth.displayName }}.</h1>
         <p class="mt-1 text-sm text-muted">{{ isServiceMode ? 'Bookings, revenue and the records behind them.' : 'Here’s the truth about your business.' }}</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">

@@ -15,5 +15,6 @@ export function useProviders() {
   async function create(payload: Partial<Provider>) { const p = await providersApi.createProvider(payload); await load(); return p; }
   async function update(id: string, payload: Partial<Provider>) { const p = await providersApi.updateProvider(id, payload); await load(); return p; }
   async function remove(id: string) { await providersApi.removeProvider(id); await load(); }
-  return { items, loading, error, load, create, update, remove };
+  async function removePermanently(id: string) { await providersApi.deleteProviderPermanently(id); await load(); }
+  return { items, loading, error, load, create, update, remove, removePermanently };
 }

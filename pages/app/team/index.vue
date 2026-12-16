@@ -1,16 +1,17 @@
 <script setup lang="ts">
-import { Banknote, CalendarDays, CheckCircle2, Clock3, Loader2, Plus, Scissors, UserRoundCog } from 'lucide-vue-next';
+import { ArrowUpRight, Banknote, CalendarDays, CheckCircle2, Clock3, EyeOff, Loader2, Pencil, Plus, Scissors, Trash2, UserRoundCog } from 'lucide-vue-next';
 import { businessesApi } from '~/api/factories/businessesApi';
 import type { Provider } from '~/types';
 definePageMeta({ layout: 'app' });
 useSeoMeta({ title: 'Team & schedules' });
 
 const toast = useToast();
-const { items, loading, load, create, update, remove } = useProviders();
+const { items, loading, load, create, update, remove, removePermanently } = useProviders();
 const open = ref(false);
 const saving = ref(false);
 const editing = ref<Provider | null>(null);
 const removing = ref<Provider | null>(null);
+const deleting = ref<Provider | null>(null);
 const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const banks = ref<{ name: string; code: string }[]>([]);
 const banksLoading = ref(false);
@@ -99,7 +100,12 @@ async function save() {
 }
 async function hide() {
   if (!removing.value) return;
-  try { await remove(removing.value.id); toast.success('Team member hidden.'); removing.value = null; }
+  try { await remove(removing.value.id); toast.success('Team member hidden from new bookings.'); removing.value = null; }
+  catch (error) { toast.error((error as Error).message); }
+}
+async function deletePermanently() {
+  if (!deleting.value) return;
+  try { await removePermanently(deleting.value.id); toast.success('Team member deleted.'); deleting.value = null; }
   catch (error) { toast.error((error as Error).message); }
 }
 function hoursFor(provider: Provider) {
@@ -141,7 +147,14 @@ onMounted(async () => { await Promise.all([load(), loadBanks()]); });
           <p class="flex items-center gap-2 text-muted"><CalendarDays class="h-3.5 w-3.5" /> {{ provider.upcomingBookings || 0 }} upcoming · {{ provider.completedBookings || 0 }} completed</p>
           <p v-if="provider.salaryEnabled" class="flex items-center gap-2 text-muted"><Banknote class="h-3.5 w-3.5" /> {{ formatNaira(provider.payRateKobo || provider.monthlySalaryKobo || 0) }} / {{ provider.payFrequency === 'per_service' ? 'completed service' : provider.payFrequency || 'month' }}</p>
         </div>
-        <div class="mt-4 flex gap-1 border-t border-line pt-3"><NuxtLink :to="`/app/team/${provider.id}`" class="flex-1 rounded-xl py-2 text-center text-[11px] font-bold text-brand-600 hover:bg-raised">Performance</NuxtLink><button class="rounded-xl px-3 py-2 text-[11px] font-bold text-muted hover:bg-raised" @click="openEdit(provider)">Edit</button><button class="rounded-xl px-3 py-2 text-[11px] font-bold text-danger hover:bg-danger/5" @click="removing = provider">Hide</button></div>
+        <div class="mt-4 space-y-2 border-t border-line pt-3">
+          <NuxtLink :to="`/app/team/${provider.id}`" class="flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl bg-raised/70 px-3 text-[11px] font-bold text-brand-700 transition hover:bg-raised"><ArrowUpRight class="h-3.5 w-3.5" /> View performance</NuxtLink>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" class="flex min-h-[36px] items-center justify-center gap-1 rounded-lg px-2 text-[10px] font-bold text-muted transition hover:bg-raised hover:text-ink" @click="openEdit(provider)"><Pencil class="h-3.5 w-3.5" /> Edit</button>
+            <button type="button" class="flex min-h-[36px] items-center justify-center gap-1 rounded-lg px-2 text-[10px] font-bold text-muted transition hover:bg-raised hover:text-ink" @click="removing = provider"><EyeOff class="h-3.5 w-3.5" /> Hide</button>
+            <button type="button" class="flex min-h-[36px] items-center justify-center gap-1 rounded-lg px-2 text-[10px] font-bold text-danger transition hover:bg-danger/5" @click="deleting = provider"><Trash2 class="h-3.5 w-3.5" /> Delete</button>
+          </div>
+        </div>
       </article>
     </div>
 
@@ -193,5 +206,6 @@ onMounted(async () => { await Promise.all([load(), loadBanks()]); });
     </BaseModal>
 
     <ConfirmDialog :open="!!removing" danger title="Hide this team member?" message="They will stop accepting new bookings. Existing appointments stay intact." confirm-label="Hide member" @update:open="(v) => { if (!v) removing = null; }" @confirm="hide" />
+    <ConfirmDialog :open="!!deleting" danger title="Delete this team member?" :message="deleting ? `${deleting.name} will be permanently removed from the team. Their past bookings and receipts stay in your records, but their profile, earnings and check-in link will be deleted. This cannot be undone.` : ''" confirm-label="Delete permanently" @update:open="(v) => { if (!v) deleting = null; }" @confirm="deletePermanently" />
   </div>
 </template>

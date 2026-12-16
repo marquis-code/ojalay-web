@@ -7,6 +7,7 @@ class ProvidersApi extends BaseApi {
   createProvider(payload: Partial<Provider>): Promise<Provider> { return this.request('post', '', payload); }
   updateProvider(id: string, payload: Partial<Provider>): Promise<Provider> { return this.request('patch', `/${id}`, payload); }
   removeProvider(id: string): Promise<{ removed: boolean }> { return this.request('delete', `/${id}`); }
+  deleteProviderPermanently(id: string): Promise<{ deleted: boolean }> { return this.request('delete', `/${id}/permanent`); }
 }
 
 export const providersApi = new ProvidersApi();

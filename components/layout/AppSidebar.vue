@@ -111,7 +111,7 @@ const trialDays = computed(() => businessStore.trialDaysLeft);
 
     <div class="m-3 rounded-2xl bg-forest-900 p-4 text-white" data-tour="storefront">
       <div class="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#A8C0B4]"><Building2 class="h-3.5 w-3.5" /> Your storefront</div>
-      <p class="truncate text-xs text-[#D5E4DB]">{{ businessStore.storefrontUrls?.subdomain || 'Publish your website' }}</p>
+      <p class="truncate text-xs text-[#D5E4DB]">{{ businessStore.storefrontUrls?.path ? `ojaly.org${businessStore.storefrontUrls.path}` : 'Publish your website' }}</p>
       <NuxtLink :to="businessStore.business?.storefrontPublished ? `/s/${businessStore.business?.slug}` : '/app/website'" target="_blank" class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-brand-400 hover:text-brand-300">
         {{ businessStore.business?.storefrontPublished ? 'View live site' : 'Finish setup' }} <ArrowUpRight class="h-3.5 w-3.5" />
       </NuxtLink>

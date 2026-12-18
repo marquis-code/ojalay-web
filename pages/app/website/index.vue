@@ -131,7 +131,7 @@ onMounted(async () => { await builder.load(); hydrate(); });
     <template v-else-if="currentTemplate">
       <div class="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-surface p-3">
         <BaseBadge :variant="builder.data.value.business.storefrontPublished ? 'success' : 'warning'" dot>{{ builder.data.value.business.storefrontPublished ? 'Live' : 'Draft' }}</BaseBadge>
-        <span class="text-xs text-muted">{{ builder.data.value.urls.subdomain }}</span>
+        <span class="text-xs text-muted">ojaly.org{{ builder.data.value.urls.path }}</span>
         <button class="ml-auto inline-flex items-center gap-1 text-xs font-bold text-brand-600 dark:text-brand-300" @click="copyLink"><Copy class="h-3.5 w-3.5" /> Copy link</button>
         <span v-if="dirty" class="rounded-full bg-warning/10 px-2 py-1 text-[10px] font-bold text-warning">Unsaved changes</span>
       </div>

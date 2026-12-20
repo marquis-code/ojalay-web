@@ -21,7 +21,7 @@ function mapFeatured(business: DemoBusiness): HeroCard {
     price: business.startingPriceKobo ? `from ${formatNaira(business.startingPriceKobo)}` : '',
     rating: business.slug === 'just-steam-it' ? '5.0' : undefined,
     position: 'center',
-    imageClass: business.bannerUrl ? 'object-cover' : 'object-contain p-6',
+    imageClass: business.bannerUrl && business.bannerUrl !== business.logoUrl ? 'object-cover' : 'object-contain p-6',
   };
 }
 async function loadFeatured() {
@@ -58,7 +58,7 @@ onBeforeUnmount(() => { if (timer) clearInterval(timer); });
           <span class="inline-flex max-w-full items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-600 sm:tracking-[0.16em]"><span class="h-1.5 w-1.5 rounded-full bg-brand-500" /> For every service business · Lagos and beyond</span>
           <span class="inline-flex items-center gap-1.5 rounded-full bg-forest-900 px-3 py-1.5 text-[10px] font-bold text-white"><BadgeCheck class="h-3 w-3" /> Payment-first bookings</span>
         </div>
-        <h1 class="mt-6 max-w-2xl font-display text-[clamp(2.55rem,5vw,4.7rem)] font-bold leading-[0.94] tracking-[-0.055em] text-ink">Run your service business. Not your DMs.</h1>
+        <h1 class="mt-6 max-w-2xl font-display text-[clamp(2.4rem,4.6vw,4.1rem)] font-bold leading-[0.94] tracking-[-0.055em] text-ink">Run your service business. Not your DMs.</h1>
         <p class="mt-5 max-w-xl text-sm leading-relaxed text-muted sm:text-base">One link for your services, payments, customer records and team. Built for every service business — salons, laundry, repairs, cleaners, tutors, photographers, events and more. No more chasing bookings in chat.</p>
         <div class="mt-7 flex w-full flex-col gap-2 sm:flex-row">
           <BaseButton :to="auth.isAuthenticated ? '/app' : '/register'" size="lg" class="w-full sm:w-auto">{{ auth.isAuthenticated ? 'Open dashboard' : 'Set up your business free' }} <ArrowRight class="h-4 w-4" /></BaseButton>

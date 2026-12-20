@@ -15,6 +15,7 @@ export default defineNuxtConfig({
     '@fontsource-variable/fraunces/index.css',
     '@fontsource-variable/bricolage-grotesque/index.css',
     '~/assets/css/main.css',
+    '~/assets/css/landing.css',
   ],
   runtimeConfig: {
     public: {

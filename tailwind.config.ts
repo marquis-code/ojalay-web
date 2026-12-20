@@ -47,6 +47,12 @@ export default <Partial<Config>>{
           DEFAULT: '#0B3D2E',
         },
         accent: { DEFAULT: '#F5D547', soft: '#FFF6C9' },
+        green: '#10241C',
+        'green-2': '#1B3529',
+        cream: '#FBF6EC',
+        orange: '#F26A2E',
+        peach: '#FCE0D2',
+        'oj-line': 'rgba(251, 246, 236, 0.2)',
         success: '#0B8A5A',
         warning: '#B7791F',
         danger: '#D63838',
@@ -54,6 +60,8 @@ export default <Partial<Config>>{
       fontFamily: {
         display: ['"Space Grotesk Variable"', 'Space Grotesk', 'system-ui', 'sans-serif'],
         sans: ['"DM Sans Variable"', 'DM Sans', 'system-ui', 'sans-serif'],
+        'landing-display': ['"Fraunces Variable"', 'Fraunces', 'Georgia', 'serif'],
+        'landing-sans': ['"DM Sans Variable"', 'DM Sans', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         'display-xl': ['clamp(3rem,7vw,6.5rem)', { lineHeight: '0.92', letterSpacing: '-0.06em', fontWeight: '700' }],

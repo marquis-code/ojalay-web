@@ -209,8 +209,8 @@
 .oj-closing { background: #10241C; color: #FBF6EC; }
 .oj-closing-title { font-family: "Fraunces Variable", "Fraunces", Georgia, serif; font-size: clamp(52px, 9vw, 128px); font-weight: 300; line-height: 1.02; letter-spacing: -0.025em; }
 .oj-footer-line { margin-top: 76px; padding-top: 24px; border-top: 1px solid rgba(251, 246, 236, 0.2); display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; font-size: 12px; color: rgba(251, 246, 236, 0.62); }
-.oj-footer-links { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
-.oj-footer-links a { color: rgba(251, 246, 236, 0.75); text-decoration: none; transition: color 300ms ease; }
+.oj-footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; align-items: center; }
+.oj-footer-links a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(251, 246, 236, 0.75); text-decoration: none; transition: color 300ms ease; }
 .oj-footer-links a:hover { color: #FBF6EC; }
 .oj-footer-links a:focus-visible { outline: 3px solid #F26A2E; outline-offset: 3px; }
 
@@ -218,10 +218,10 @@
 .oj-header { background: #10241C; border-bottom: 1px solid rgba(251, 246, 236, 0.14); position: relative; z-index: 5; }
 .oj-header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .oj-header-nav { display: flex; align-items: center; gap: 28px; }
-.oj-header-nav a { color: rgba(251, 246, 236, 0.72); font-size: 14px; text-decoration: none; transition: color 300ms ease; }
+.oj-header-nav a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(251, 246, 236, 0.72); font-size: 14px; text-decoration: none; transition: color 300ms ease; }
 .oj-header-nav a:hover { color: #FBF6EC; }
 .oj-header-actions { display: flex; align-items: center; gap: 18px; }
-.oj-header-signin { color: rgba(251, 246, 236, 0.72); font-size: 14px; text-decoration: none; }
+.oj-header-signin { display: inline-flex; align-items: center; min-height: 44px; color: rgba(251, 246, 236, 0.72); font-size: 14px; text-decoration: none; }
 .oj-header-signin:hover { color: #FBF6EC; }
 
 /* Light section button/outline focus */
@@ -283,8 +283,8 @@
   .oj-header-nav { display: none; }
   .oj-hero-ring { width: 350px; height: 350px; margin-top: -175px; margin-left: -175px; }
   .oj-hero-ring-dot { top: 26px; right: 50px; }
-  .oj-hero-title { font-size: clamp(42px, 13vw, 64px); }
-  .oj-section-title { font-size: clamp(36px, 10vw, 52px); }
+  .oj-hero-title { font-size: clamp(46px, 13vw, 64px); }
+  .oj-section-title { font-size: clamp(40px, 10vw, 52px); }
   .oj-category-track { gap: 36px; }
   .oj-category-word { font-size: 28px; }
   .oj-seal-wrap { width: 220px; height: 220px; }
@@ -293,12 +293,11 @@
   .oj-seal-ring text { font-size: 9px; }
   .oj-journey-panel { margin-top: 30px; }
   .oj-ledger-window { height: 286px; }
-  .oj-closing-title { font-size: clamp(46px, 14vw, 76px); }
+  .oj-closing-title { font-size: clamp(52px, 14vw, 76px); }
   .oj-footer-line { margin-top: 52px; }
 }
 
 @media (max-width: 520px) {
-  .oj-shell { padding-left: 22px; padding-right: 22px; }
   .oj-hero-section { padding-top: 58px; padding-bottom: 68px; }
   .oj-hero-grid { gap: 46px; }
   .oj-phone { min-height: 410px; padding: 18px; }
@@ -319,3 +318,13 @@
   .oj-scene-row, .oj-ledger-bubble-in, .oj-faq-answer { animation: none !important; opacity: 1 !important; transform: none !important; }
   html:has(.oj-landing) { scroll-behavior: auto; }
 }
+
+/* Consistent focus and press feedback for every landing control. */
+.oj-landing a:focus-visible, .oj-landing button:focus-visible, .oj-landing summary:focus-visible { outline: 3px solid #F26A2E; outline-offset: 3px; box-shadow: none; }
+.oj-landing button:active, .oj-landing .oj-btn:active { transform: scale(0.98); }
+.oj-header a[aria-label] { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 639px) {
+  .oj-header-signin { display: none !important; }
+}
+.oj-footer-line a { display: inline-flex; align-items: center; min-height: 44px; }

@@ -12,7 +12,7 @@ import OjClosingCta from '~/components/landing/ClosingCta.vue';
 useSeoMeta({
   title: 'Ojaly: the operating system for service businesses',
   description: 'Get found, get booked and get paid. Ojaly gives every service business a professional booking link, payment-first checkout, customer records, team pay and one clear view of the money.',
-  ogTitle: 'Ojaly — the operating system for service businesses',
+  ogTitle: 'Ojaly: the operating system for service businesses',
   ogDescription: 'Get found, get booked and get paid. One system for every service business.',
   ogType: 'website',
   ogUrl: 'https://ojaly.org',

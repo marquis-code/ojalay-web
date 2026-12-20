@@ -15,7 +15,7 @@ const features = [
     <div class="shell">
       <div class="max-w-2xl">
         <p class="eyebrow">What Ojaly does</p>
-        <h2 class="mt-3 font-display text-4xl font-bold tracking-[-0.04em] sm:text-5xl">A booking that becomes a business record.</h2>
+        <h2 class="mt-3 font-display text-4xl font-bold tracking-[-0.04em] sm:text-5xl">A booking that becomes a business.</h2>
         <p class="mt-4 text-sm leading-relaxed text-muted sm:text-base">The customer books. Ojaly creates the customer, deposit, receipt, review request and repeat opportunity. No extra data entry.</p>
       </div>
       <div class="mt-10 grid gap-4 lg:grid-cols-3">

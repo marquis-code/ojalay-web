@@ -3,10 +3,10 @@ import { ArrowRight, Check, MapPin, Search, ShieldCheck, Star } from 'lucide-vue
 import { formatNaira } from '~/utils/money';
 definePageMeta({ layout: 'default' });
 useSeoMeta({
-  title: 'Shop products and book local businesses in Lagos',
-  description: 'Discover verified local businesses across Lagos. Shop products, book a service, pay securely and get a receipt.',
-  ogTitle: 'Ojaly — shop products and book local businesses',
-  ogDescription: 'A verified Lagos marketplace for products and services. Shop, book and pay inside Ojaly.',
+  title: 'Book trusted local service businesses in Lagos',
+  description: 'Discover verified local service businesses in Lagos. Book a service, pay securely and get a receipt.',
+  ogTitle: 'Ojaly — book trusted local service businesses',
+  ogDescription: 'A verified Lagos marketplace for local services. Book, pay and keep the record inside Ojaly.',
   ogUrl: 'https://ojaly.org/marketplace',
 });
 useHead({ link: [{ rel: 'canonical', href: 'https://ojaly.org/marketplace' }] });
@@ -73,7 +73,7 @@ onMounted(marketplace.load);
     </section>
 
     <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <div class="rounded-[2rem] border border-line bg-surface p-6 sm:p-8"><div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div><p class="eyebrow">For businesses</p><h2 class="mt-1 font-display text-2xl font-bold">One system for services and goods.</h2><p class="mt-1 max-w-xl text-xs leading-relaxed text-muted">Bookings, orders, payments, receipts, customers and your team — one operating record that works for local businesses everywhere.</p></div><NuxtLink to="/register" class="inline-flex min-h-[44px] items-center rounded-xl bg-ink px-5 text-xs font-bold text-canvas">List your business <ArrowRight class="h-4 w-4" /></NuxtLink></div></div>
+      <div class="rounded-[2rem] border border-line bg-surface p-6 sm:p-8"><div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div><p class="eyebrow">For businesses</p><h2 class="mt-1 font-display text-2xl font-bold">One system for every service business.</h2><p class="mt-1 max-w-xl text-xs leading-relaxed text-muted">Bookings, payments, receipts, customers and your team — one operating record that works for service businesses everywhere.</p></div><NuxtLink to="/register" class="inline-flex min-h-[44px] items-center rounded-xl bg-ink px-5 text-xs font-bold text-canvas">List your business <ArrowRight class="h-4 w-4" /></NuxtLink></div></div>
     </section>
   </div>
 </template>

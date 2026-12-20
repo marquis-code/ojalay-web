@@ -88,7 +88,7 @@ onMounted(load);
             <div class="mt-2 flex items-center justify-between text-[10px] text-muted"><span>{{ request.preferredDate || 'Flexible date' }} {{ request.preferredTime }}</span><span>{{ request.quote ? formatNaira(request.quote.totalKobo) : 'Awaiting quote' }}</span></div>
           </button>
         </div>
-        <div v-else class="p-8 text-center"><Sparkles class="mx-auto h-7 w-7 text-muted" /><p class="mt-3 text-sm font-bold">No custom requests yet.</p><p class="mt-1 text-xs leading-relaxed text-muted">When a student can’t find an exact style, their request will land here.</p></div>
+        <div v-else class="p-8 text-center"><Sparkles class="mx-auto h-7 w-7 text-muted" /><p class="mt-3 text-sm font-bold">No custom requests yet.</p><p class="mt-1 text-xs leading-relaxed text-muted">When a customer can’t find an exact service or request, it will land here.</p></div>
       </BaseCard>
 
       <div v-if="selected" class="space-y-4">

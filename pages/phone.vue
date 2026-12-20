@@ -13,12 +13,12 @@ const busy = ref(false);
 const error = ref('');
 const channel = ref<'sms' | 'email' | ''>('');
 const { data: categories } = await useBusinessCategories();
-const form = reactive({ phone: '', name: '', businessName: '', email: '', category: '', customCategory: '', businessMode: 'products' as 'products' | 'services' | 'hybrid', address: '', campus: campus.value, ambassador: ambassador.value });
+const form = reactive({ phone: '', name: '', businessName: '', email: '', category: '', customCategory: '', businessMode: 'services' as 'products' | 'services' | 'hybrid', address: '', campus: campus.value, ambassador: ambassador.value });
 const categoryOptions = computed(() => {
   const options = (categories.value || []).map((c) => ({ value: c.key, label: c.label }));
   return options.some((c) => c.value === 'other') ? options : [...options, { value: 'other', label: 'Something else (type it in)' }];
 });
-const modeOptions = [{ value: 'products', label: 'Products & stock' }, { value: 'services', label: 'Services & appointments' }, { value: 'hybrid', label: 'Both' }];
+const modeOptions = [{ value: 'services', label: 'Services & appointments' }, { value: 'products', label: 'Products & stock' }, { value: 'hybrid', label: 'Both' }];
 const isOther = computed(() => form.category === 'other');
 const code = ref('');
 async function request() {

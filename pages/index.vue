@@ -1,15 +1,15 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: 'Ojaly — sell products, offer services, get paid.',
-  description: 'Ojaly is the business platform for local businesses. Sell products, offer services, take bookings and payments, issue receipts and keep your customers and records in one place.',
-  ogTitle: 'Ojaly — sell products, offer services, get paid.',
-  ogDescription: 'Sell products, offer services, take bookings and get paid with one connected business record.',
+  title: 'Ojaly — the operating system for service businesses',
+  description: 'Get found, get booked and get paid. Ojaly gives every service business a professional booking link, payment-first checkout, customer records, team pay and one clear view of the money.',
+  ogTitle: 'Ojaly — the operating system for service businesses',
+  ogDescription: 'Get found, get booked and get paid. One system for every service business.',
   ogType: 'website',
   ogUrl: 'https://ojaly.org',
   twitterCard: 'summary_large_image',
 });
 useHead({
-  link: [{ rel: 'canonical', href: 'https://ojaly.org' }, { rel: 'preload', as: 'image', href: '/images/business/campus-food.jpg', fetchpriority: 'high' }],
+  link: [{ rel: 'canonical', href: 'https://ojaly.org' }, { rel: 'preload', as: 'image', href: '/images/business/just-steam-it-logo.jpg', fetchpriority: 'high' }],
   script: [{
     type: 'application/ld+json',
     innerHTML: JSON.stringify({
@@ -18,7 +18,7 @@ useHead({
       name: 'Ojaly',
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
-      description: 'Business platform for local businesses: sell products, offer services, take bookings, get paid and keep one connected record.',
+      description: 'Operating system for service businesses: get found, take paid bookings, keep customer records, manage a team and see the money.',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'NGN' },
     }),
   }],

@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { Plus } from 'lucide-vue-next';
 const faqs = [
-  { q: 'What is Ojaly now?', a: 'Ojaly is a business platform for local businesses. Customers discover verified businesses across Lagos, shop products, book services and pay securely. The business gets the customer, payment, receipt and review in one connected record.' },
-  { q: 'Who is it for?', a: 'Anyone who wants trusted hair, food, nails, printing, laundry, design, repair and tutoring services. Service businesses that want demand and a booking system — campus and community. Product sellers can still use Ojaly, but the marketplace is built for services first.' },
+  { q: 'What is Ojaly?', a: 'Ojaly is the operating system for service businesses. It gives a business one place to get found, take bookings, collect payments, keep customer records and manage the team. Every transaction becomes a customer, receipt, review and record.' },
+  { q: 'Who is it for?', a: 'Every service business: salons, barbers, laundry, cleaning, repairs, tutors, photographers, events, wellness and professional services. Campus is where we started — not the limit. Product sellers can still use Ojaly, but services are the focus.' },
   { q: 'How do I know the businesses are real?', a: 'A business must be reviewed by the Ojaly team before it appears. Verified listings show a badge, reviews only come from completed appointments, and every payment gets a receipt.' },
-  { q: 'How does payment work?', a: 'Payments go through Paystack directly to the business. Ojaly records the booking, deposit, receipt and remaining balance. We do not hold your money.' },
+  { q: 'How does payment work?', a: 'Ojaly uses payment-first booking: the appointment is only created after payment is confirmed. Payments run through Paystack; Ojaly records the deposit, receipt, balance and customer. Direct bank transfer verification is also supported.' },
   { q: 'I already sell on WhatsApp. Why use Ojaly?', a: 'Keep WhatsApp for conversation. Use Ojaly for discovery, real availability, deposits, receipts and records. Send the link in WhatsApp instead of typing prices and times forever.' },
   { q: 'Do I need the WhatsApp API?', a: 'No. Ojaly works with shareable WhatsApp links, email and SMS fallback. WhatsApp automation is optional. Cloud API review will never block you from booking or getting paid.' },
   { q: 'What if a day is fully booked?', a: 'Join the waitlist. If a customer cancels or reschedules, Ojaly offers the opening to waiting customers by email and WhatsApp.' },
   { q: 'Can I reschedule or cancel?', a: 'Yes. Every booking has a private management link. Reschedule or cancel within the business policy window; deposits and cancellation rules are shown upfront.' },
   { q: 'Is it free?', a: 'Customers browse and book for free. Every business gets a full 30-day free trial with no card required. After the month, choose a monthly or yearly plan to continue using Ojaly.' },
-  { q: 'Where is Ojaly available?', a: 'Lagos first, expanding across Nigeria. Any trusted local service provider can apply for verification.' },
+  { q: 'Where is Ojaly available?', a: 'Lagos first, expanding across Nigeria. Ojaly is for every service business — salon, laundry, repair, cleaning, tutoring, events and more. Any trusted service provider can apply.' },
 ];
 const open = ref<number | null>(0);
 </script>

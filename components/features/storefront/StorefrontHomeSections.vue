@@ -35,7 +35,7 @@ onMounted(() => { reveal.value = true; });
           <div class="relative">
             <div v-if="business.storyImageUrl || business.logoUrl" class="mx-auto flex aspect-square w-52 items-center justify-center overflow-hidden rounded-[2rem] sm:w-64" :style="{ background: template.colors.surface }"><img :src="business.storyImageUrl || business.logoUrl || ''" :alt="business.name" class="h-full w-full object-cover"></div>
             <div v-else class="mx-auto flex aspect-square w-52 flex-col items-center justify-center rounded-[2rem] p-6 text-center sm:w-64" :style="{ background: template.colors.primary, color: template.colors.onPrimary }"><Sparkles class="h-8 w-8 opacity-60" /><p class="mt-3 font-display text-3xl font-bold leading-none">{{ business.name }}</p><p class="mt-2 text-[10px] font-semibold uppercase tracking-widest opacity-70">{{ business.category }}</p></div>
-            <div class="absolute -bottom-3 right-4 rotate-2 rounded-xl px-3 py-2 text-[10px] font-bold shadow-lg" :style="{ background: template.colors.accent, color: template.colors.ink }">Student-owned. Lagos-made.</div>
+            <div class="absolute -bottom-3 right-4 rotate-2 rounded-xl px-3 py-2 text-[10px] font-bold shadow-lg" :style="{ background: template.colors.accent, color: template.colors.ink }">Locally owned. Lagos-made.</div>
           </div>
           <div>
             <p class="text-[10px] font-bold uppercase tracking-[0.18em]" :style="{ color: template.colors.primary }">The story</p>

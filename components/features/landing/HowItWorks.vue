@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { BadgeCheck, CalendarCheck, Compass, CreditCard, Repeat2, Scissors } from 'lucide-vue-next';
 const customer = [
-  { icon: Compass, title: 'Discover a verified business', body: 'Browse Lagos businesses by product, service, category and rating. Every listing is reviewed.' },
-  { icon: CalendarCheck, title: 'Shop or book in one flow', body: 'Order a product or pick a live appointment slot. The business sees it immediately.' },
+  { icon: Compass, title: 'Discover a verified business', body: 'Find a verified service business by category, price and real availability. Every listing is reviewed.' },
+  { icon: CalendarCheck, title: 'Shop or book in one flow', body: 'Pick a live appointment slot or order a service. The business sees it immediately.' },
   { icon: CreditCard, title: 'Pay securely. Get a receipt.', body: 'Pay securely through Paystack. Your order or booking, receipt and management link are created automatically.' },
 ];
 const owner = [
   { icon: BadgeCheck, title: 'Get verified', body: 'Add your location, services and prices. Our team reviews the business before it appears.' },
   { icon: Scissors, title: 'Publish your storefront', body: 'Products, services, prices, deposits, packages and team schedules in one place.' },
-  { icon: Repeat2, title: 'Get paid. Build the record.', body: 'Every order and booking creates a customer, payment, receipt and review request. Grow with packages and reminders.' },
+  { icon: Repeat2, title: 'Get paid. Build the record.', body: 'Every booking creates a customer, payment, receipt and review request. Grow with packages, reminders and repeat demand.' },
 ];
 </script>
 
@@ -39,7 +39,7 @@ const owner = [
               <div><p class="text-sm font-bold">{{ step.title }}</p><p class="mt-1 text-xs leading-relaxed text-white/55">{{ step.body }}</p></div>
             </div>
           </div>
-          <BaseButton to="/register" variant="light" class="mt-6">Start selling or booking</BaseButton>
+          <BaseButton to="/register" variant="light" class="mt-6">Set up your service</BaseButton>
         </div>
       </div>
     </div>

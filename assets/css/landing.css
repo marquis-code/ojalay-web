@@ -328,3 +328,6 @@
   .oj-header-signin { display: none !important; }
 }
 .oj-footer-line a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.oj-plan, .oj-check { transition-property: background-color, border-color, color, transform; }
+.oj-plan:active, .oj-check:active { transform: scale(0.98); }

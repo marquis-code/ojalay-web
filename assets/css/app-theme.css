@@ -1,0 +1,74 @@
+/* App and auth theming that follows the Ojaly landing redesign. */
+.app-theme {
+  --bg: 251 246 236;
+  --surface: 255 252 246;
+  --raised: 245 238 227;
+  --ink: 16 36 28;
+  --muted: 91 102 95;
+  --line: 213 204 190;
+  color-scheme: light;
+}
+.dark .app-theme {
+  --bg: 16 36 28;
+  --surface: 27 53 41;
+  --raised: 32 60 46;
+  --ink: 251 246 236;
+  --muted: 177 190 180;
+  --line: 47 70 58;
+  color-scheme: dark;
+}
+.app-theme { font-family: "DM Sans Variable", "DM Sans", system-ui, sans-serif; }
+.app-theme .font-display { font-family: "Fraunces Variable", "Fraunces", Georgia, serif; font-weight: 500; letter-spacing: -0.02em; }
+.app-theme .card { border-radius: 28px; border-color: rgb(var(--line)); box-shadow: none; }
+.app-theme .card-flat { border-radius: 28px; border-color: rgb(var(--line)); }
+.app-theme .shadow-soft, .app-theme .shadow-lift, .app-theme .shadow-chunky, .app-theme .shadow-chunky-sm { box-shadow: none !important; }
+.app-theme .eyebrow { color: rgb(var(--muted)); }
+.app-theme .skeleton { background: rgb(var(--raised)); }
+
+/* Auth follows the green, cream and orange language. */
+.auth-theme {
+  --bg: 251 246 236;
+  --surface: 255 252 246;
+  --raised: 245 238 227;
+  --ink: 16 36 28;
+  --muted: 91 102 95;
+  --line: 213 204 190;
+}
+.auth-theme .font-display { font-family: "Fraunces Variable", "Fraunces", Georgia, serif; font-weight: 300; letter-spacing: -0.02em; }
+.auth-theme .input-base { min-height: 52px; border-radius: 16px; border-color: rgb(16 36 28 / 0.18); background: #fffdf8; }
+.auth-theme .input-base:focus { border-color: #F26A2E; box-shadow: 0 0 0 3px rgb(242 106 46 / 0.18); }
+.auth-theme .label-base { font-weight: 500; color: #10241C; }
+.auth-theme [class~="bg-brand-500"] {
+  background-color: #F26A2E !important;
+  color: #10241C !important;
+  border: 1px solid #F26A2E;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  letter-spacing: 0;
+  transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, letter-spacing 300ms ease, transform 150ms ease;
+}
+.auth-theme [class~="bg-brand-500"]:hover {
+  background-color: transparent !important;
+  color: #10241C !important;
+  box-shadow: inset 0 0 0 1px #F26A2E !important;
+  letter-spacing: 0.03em;
+}
+.auth-theme [class~="bg-brand-500"]:active { transform: scale(0.98); }
+.auth-theme [class~="bg-brand-500"]:focus-visible { outline: 3px solid #F26A2E; outline-offset: 3px; }
+.auth-theme .text-brand-600, .auth-theme .text-brand-700, .auth-theme .text-brand-800 { color: #10241C; }
+.auth-theme .bg-brand-50 { background-color: #FCE0D2; }
+
+/* Primary actions in the dashboard use the same orange fill with green text. */
+.app-theme button[class~="bg-brand-500"], .app-theme a[class~="bg-brand-500"] {
+  background-color: #F26A2E !important;
+  color: #10241C !important;
+  box-shadow: none !important;
+  border-radius: 999px !important;
+}
+.app-theme button[class~="bg-brand-500"]:hover, .app-theme a[class~="bg-brand-500"]:hover {
+  background-color: transparent !important;
+  color: #10241C !important;
+  box-shadow: inset 0 0 0 1px #F26A2E !important;
+}
+.app-theme .input-base { border-radius: 16px; }
+.app-theme .input-base:focus { border-color: #F26A2E; box-shadow: 0 0 0 3px rgb(242 106 46 / 0.18); }

@@ -75,7 +75,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onClickOutside));
         <span v-if="!offline.online || offline.pendingCount" class="hidden items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[10px] font-bold sm:inline-flex" :class="offline.online ? 'bg-warning/10 text-warning' : 'bg-danger/10 text-danger'">
           <WifiOff class="h-3 w-3" /> {{ offline.online ? `${offline.pendingCount} queued` : 'Offline' }}
         </span>
-        <NuxtLink :to="primaryAction.to" data-tour="record-sale" class="hidden min-h-[40px] items-center gap-1.5 rounded-xl bg-brand-500 px-3.5 text-xs font-bold text-white shadow-[0_2px_0_0_#8F290B] sm:inline-flex">
+        <NuxtLink :to="primaryAction.to" data-tour="record-sale" class="hidden min-h-[44px] items-center gap-1.5 rounded-full bg-[#F26A2E] px-4 text-xs font-medium text-[#10241C] transition hover:bg-transparent hover:shadow-[inset_0_0_0_1px_#F26A2E] sm:inline-flex">
           <Plus class="h-4 w-4" /> {{ primaryAction.label }}
         </NuxtLink>
         <NuxtLink to="/app/help" class="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface hover:bg-raised" aria-label="Help center"><CircleHelp class="h-[18px] w-[18px]" /></NuxtLink>

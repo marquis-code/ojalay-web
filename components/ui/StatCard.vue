@@ -12,9 +12,9 @@ withDefaults(defineProps<{
 }>(), { format: 'money', tone: 'default', loading: false });
 const tones = {
   default: 'bg-surface border-line',
-  brand: 'bg-brand-500 border-brand-600 text-white',
-  dark: 'bg-forest-900 border-forest-800 text-white',
-  accent: 'bg-accent border-[#D9BC2F] text-forest-900',
+  brand: 'bg-[#F26A2E] border-[#F26A2E] text-[#10241C]',
+  dark: 'bg-[#10241C] border-[#10241C] text-[#FBF6EC]',
+  accent: 'bg-[#FCE0D2] border-[#E7C7B5] text-[#10241C]',
 };
 </script>
 

@@ -7,7 +7,6 @@ const route = useRoute();
 const router = useRouter();
 const auth = useAuth();
 const businessStore = useBusinessStore();
-const toast = useToast();
 const form = reactive({ email: '', password: '' });
 const errors = reactive<Record<string, string>>({});
 const showPassword = ref(false);
@@ -27,19 +26,14 @@ async function submit() {
     serverError.value = (error as Error).message;
   }
 }
-function useDemo() {
-  form.email = 'demo.tola@ojaly.org';
-  form.password = 'DemoPass123!';
-  toast.info('Demo account filled. Tap sign in.');
-}
 </script>
 
 <template>
   <div>
     <div class="mb-8">
       <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 text-[11px] font-bold text-brand-700 dark:bg-brand-500/15 dark:text-brand-300"><Sparkles class="h-3.5 w-3.5" /> Welcome back</span>
-      <h1 class="mt-4 font-display text-4xl font-bold tracking-[-0.045em]">Your numbers missed you.</h1>
-      <p class="mt-2 text-sm leading-relaxed text-muted">Sign in to see today's profit, stock and who owes you.</p>
+      <h1 class="mt-4 font-display text-4xl font-bold tracking-[-0.045em]">Welcome back.</h1>
+      <p class="mt-2 text-sm leading-relaxed text-muted">Sign in to your bookings, payments and records.</p>
     </div>
     <form class="space-y-4" novalidate @submit.prevent="submit">
       <BaseInput v-model="form.email" label="Email address" type="email" autocomplete="email" placeholder="you@example.com" :error="errors.email" required>
@@ -58,9 +52,7 @@ function useDemo() {
       <div v-if="serverError" class="rounded-xl border border-danger/20 bg-danger/5 p-3 text-xs font-medium text-danger" role="alert">{{ serverError }}</div>
       <BaseButton type="submit" block size="lg" :loading="auth.loading">Sign in <LockKeyhole class="h-4 w-4" /></BaseButton>
     </form>
-    <div class="mt-6 flex items-center gap-3"><span class="h-px flex-1 bg-line" /><span class="text-[10px] font-bold uppercase tracking-wider text-muted">or</span><span class="h-px flex-1 bg-line" /></div>
-    <button type="button" class="mt-4 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border border-line bg-surface text-sm font-bold transition hover:bg-raised" @click="useDemo"><Sparkles class="h-4 w-4 text-brand-500" /> Try the demo business</button>
-    <p class="mt-3 text-center text-xs font-semibold"><NuxtLink to="/phone" class="text-brand-600 underline decoration-brand decoration-2 underline-offset-4">Use a phone code instead →</NuxtLink></p>
+    <p class="mt-5 text-center text-xs font-semibold"><NuxtLink to="/phone" class="text-brand-600 underline decoration-brand decoration-2 underline-offset-4">Use a phone code instead →</NuxtLink></p>
     <p class="mt-6 text-center text-sm text-muted">New to Ojaly? <NuxtLink to="/register" class="font-bold text-ink underline decoration-brand decoration-2 underline-offset-4">Create your business</NuxtLink></p>
   </div>
 </template>

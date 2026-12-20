@@ -98,11 +98,11 @@ onMounted(loadAll);
     <template v-else-if="summary">
       <div v-if="isServiceMode" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" data-tour="dashboard-stats">
         <StatCard label="Bookings" :value="appointments.metrics.value?.summary.bookings || 0" format="number" tone="accent" :hint="`${appointments.metrics.value?.summary.completed || 0} completed · ${appointments.metrics.value?.summary.pending || 0} pending`">
-          <NuxtLink to="/app/bookings" class="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-forest-900">Open calendar <ArrowUpRight class="h-3 w-3" /></NuxtLink>
+          <NuxtLink to="/app/bookings" class="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-[#10241C]">Open calendar <ArrowUpRight class="h-3 w-3" /></NuxtLink>
         </StatCard>
         <StatCard label="Service revenue" :value="appointments.metrics.value?.summary.revenueKobo || 0" :hint="`${appointments.metrics.value?.summary.completed || 0} completed · recognized after completion`" />
         <StatCard label="Collected online" :value="appointments.metrics.value?.summary.collectedKobo || 0" tone="dark" :hint="`${appointments.metrics.value?.summary.marketplaceBookings || 0} marketplace · ${appointments.metrics.value?.summary.waitlistCount || 0} paid waitlist`">
-          <NuxtLink to="/app/bookings" class="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-accent">Payments <ArrowUpRight class="h-3 w-3" /></NuxtLink>
+          <NuxtLink to="/app/bookings" class="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-[#F26A2E]">Payments <ArrowUpRight class="h-3 w-3" /></NuxtLink>
         </StatCard>
         <StatCard label="Appointments today" :value="appointments.summary.today" format="number" :hint="`${appointments.summary.upcoming} upcoming · ${appointments.summary.pending} to confirm`">
           <NuxtLink to="/app/bookings" class="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-brand-600">View schedule <ArrowUpRight class="h-3 w-3" /></NuxtLink>
@@ -116,10 +116,10 @@ onMounted(loadAll);
         <StatCard label="Revenue" :value="summary.revenueKobo" :change="summary.comparison.revenuePercent" :hint="`${summary.salesCount} sale${summary.salesCount === 1 ? '' : 's'} · ${dashboard.data.value?.range.label}`" />
         <StatCard label="Net profit" :value="summary.profitKobo" :change="summary.comparison.profitPercent" :hint="`${summary.profitMargin}% margin after expenses`" />
         <StatCard label="Money owed to you" :value="dashboard.data.value?.debts.outstandingKobo" format="money" tone="dark" :hint="`${dashboard.data.value?.debts.count || 0} customer${dashboard.data.value?.debts.count === 1 ? '' : 's'} · ${formatNaira(dashboard.data.value?.debts.overdueKobo)} overdue`">
-          <NuxtLink to="/app/debts" class="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-accent">Chase it <ArrowUpRight class="h-3 w-3" /></NuxtLink>
+          <NuxtLink to="/app/debts" class="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-[#F26A2E]">Chase it <ArrowUpRight class="h-3 w-3" /></NuxtLink>
         </StatCard>
         <StatCard label="Stock value" :value="dashboard.data.value?.stock.costValueKobo" tone="accent" :hint="`${dashboard.data.value?.stock.units || 0} units · ${dashboard.data.value?.stock.lowStock || 0} low`">
-          <NuxtLink to="/app/stock" class="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-forest-900">Manage stock <ArrowUpRight class="h-3 w-3" /></NuxtLink>
+          <NuxtLink to="/app/stock" class="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-[#10241C]">Manage stock <ArrowUpRight class="h-3 w-3" /></NuxtLink>
         </StatCard>
       </div>
 

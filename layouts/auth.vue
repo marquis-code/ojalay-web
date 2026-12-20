@@ -3,43 +3,36 @@ import { ArrowLeft } from 'lucide-vue-next';
 </script>
 
 <template>
-  <div class="min-h-dvh lg:h-dvh lg:overflow-hidden grid lg:grid-cols-[1.05fr_1fr]">
-    <!-- Left Hero/Branding Column: Fixed on viewport, never scrolls -->
-    <section class="relative hidden overflow-hidden bg-forest-900 p-10 text-white lg:flex lg:flex-col lg:justify-between lg:h-full lg:overflow-hidden xl:p-14">
-      <div class="absolute inset-0 grid-paper opacity-20" />
-      <div class="absolute -right-24 top-24 h-72 w-72 rounded-full bg-brand-500/90" />
-      <div class="absolute bottom-24 right-32 h-20 w-20 rotate-12 rounded-3xl bg-brand-500/80" />
+  <div class="auth-theme grid min-h-dvh bg-[#10241C] text-[#10241C] lg:h-dvh lg:grid-cols-[1.05fr_1fr] lg:overflow-hidden">
+    <section class="relative hidden overflow-hidden bg-[#10241C] p-10 text-[#FBF6EC] lg:flex lg:h-full lg:flex-col lg:justify-between lg:overflow-hidden xl:p-14">
+      <div class="absolute -right-28 top-24 h-80 w-80 rounded-full border border-[#FBF6EC]/10" />
+      <div class="absolute -right-10 top-44 h-44 w-44 rounded-full border border-[#F26A2E]/30" />
+      <div class="absolute bottom-32 left-16 h-3 w-3 rounded-full bg-[#F26A2E]" />
       <div class="relative">
         <NuxtLink to="/" aria-label="Ojaly home"><LogoMark dark size="lg" /></NuxtLink>
       </div>
       <div class="relative max-w-xl">
-        <p class="mb-4 inline-flex rounded-full border border-white/20 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#A8C0B4]">Lagos local businesses · products &amp; services</p>
-        <h1 class="font-display text-5xl font-bold leading-[0.98] tracking-[-0.05em] xl:text-6xl">Be found.<br><span class="text-brand-300">Be booked. Be trusted.</span></h1>
-        <p class="mt-5 max-w-md text-base leading-relaxed text-[#BFD2C7]">List your services or products, take bookings and payments, and turn every customer into a record — whether you are on campus or in the community.</p>
-        <div class="mt-9 rounded-3xl border border-white/15 bg-white/5 p-5 backdrop-blur">
-          <p class="text-sm leading-relaxed text-[#E4EEE8]">“Ojaly put my business in front of customers who were ready to book. The deposit alone changed my no-shows.”</p>
-          <div class="mt-4 flex items-center gap-3">
-            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand-500/80 font-bold text-forest-900">KC</span>
-            <div><p class="text-sm font-bold">Kola A.</p><p class="text-[11px] text-[#8CAB99]">Barber · Yaba, Lagos</p></div>
-          </div>
+        <p class="text-sm text-[#FBF6EC]/60">For every service business</p>
+        <h1 class="mt-5 font-landing-display text-5xl font-light leading-[1.02] tracking-[-0.03em] xl:text-6xl">Run the work you love. Leave the admin to Ojaly.</h1>
+        <p class="mt-6 max-w-md text-base leading-relaxed text-[#FBF6EC]/70">Bookings, payments, receipts, customer records and a WhatsApp bot that keeps your books. One calm place for the business behind the work.</p>
+        <div class="mt-10 grid gap-3 text-sm text-[#FBF6EC]/75">
+          <p class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-[#F26A2E]" /> Payment-first bookings and receipts</p>
+          <p class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-[#F26A2E]" /> Debts and expenses logged from WhatsApp</p>
+          <p class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-[#F26A2E]" /> Customer history that brings people back</p>
         </div>
       </div>
-      <p class="relative text-xs text-[#7C9989]">Lagos first. Campus and community. No jargon.</p>
+      <p class="relative text-xs text-[#FBF6EC]/45">Lagos first. Built for service businesses.</p>
     </section>
 
-    <!-- Right Form Column: Scrollable independently without moving the page -->
-    <section class="flex flex-col bg-canvas lg:h-full lg:overflow-y-auto">
-      <div class="sticky top-0 z-20 flex items-center justify-between border-b border-line/40 bg-canvas/90 px-5 py-4 backdrop-blur-md sm:px-7">
-        <NuxtLink to="/" class="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-ink"><ArrowLeft class="h-4 w-4" /> Home</NuxtLink>
-        <div class="flex items-center gap-2">
-          <ThemeToggle />
-          <div class="lg:hidden"><LogoMark /></div>
-        </div>
+    <section class="auth-form-panel flex min-h-dvh flex-col bg-[#FBF6EC] text-[#10241C] lg:h-full lg:min-h-0 lg:overflow-y-auto">
+      <div class="sticky top-0 z-20 flex items-center justify-between border-b border-[#10241C]/10 bg-[#FBF6EC]/90 px-5 py-4 backdrop-blur-md sm:px-7">
+        <NuxtLink to="/" class="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[#10241C]/65 transition hover:text-[#10241C]"><ArrowLeft class="h-4 w-4" /> Home</NuxtLink>
+        <div class="lg:hidden"><LogoMark /></div>
       </div>
-      <div class="flex flex-1 items-center justify-center px-5 py-8 sm:px-8">
-        <div class="w-full max-w-md"><slot /></div>
+      <div class="flex flex-1 items-center justify-center px-7 py-10">
+        <div class="w-full max-w-[430px]"><slot /></div>
       </div>
-      <p class="px-5 pb-6 text-center text-[11px] text-muted sm:px-8">By continuing you agree to Ojaly's fair-use terms. Your data belongs to you.</p>
+      <p class="px-7 pb-7 text-center text-xs text-[#10241C]/45">By continuing you agree to Ojaly's fair-use terms. Your data belongs to you.</p>
     </section>
   </div>
 </template>

@@ -28,7 +28,7 @@ onMounted(loadBusiness);
 </script>
 
 <template>
-  <div class="min-h-dvh bg-canvas">
+  <div class="app-theme min-h-dvh bg-canvas">
     <AppSidebar :open="sidebarOpen" @close="sidebarOpen = false" />
     <div class="lg:pl-[264px]">
       <AppTopbar @toggle-menu="sidebarOpen = true" />

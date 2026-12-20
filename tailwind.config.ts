@@ -46,7 +46,7 @@ export default <Partial<Config>>{
           900: '#06231A',
           DEFAULT: '#0B3D2E',
         },
-        accent: { DEFAULT: '#F5D547', soft: '#FFF6C9' },
+        accent: { DEFAULT: '#FCE0D2', soft: '#FFF3EA' },
         green: '#10241C',
         'green-2': '#1B3529',
         cream: '#FBF6EC',

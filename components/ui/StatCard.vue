@@ -26,7 +26,7 @@ const tones = {
     </div>
     <template v-else>
       <div class="flex items-start justify-between gap-2">
-        <p class="text-[11px] font-bold uppercase tracking-[0.16em]" :class="tone === 'default' ? 'text-muted' : 'opacity-70'">{{ label }}</p>
+        <p class="text-xs font-medium" :class="tone === 'default' ? 'text-muted' : 'opacity-70'">{{ label }}</p>
         <span v-if="change !== undefined" class="inline-flex items-center gap-0.5 rounded-full px-2 py-1 text-[11px] font-bold" :class="change >= 0 ? 'bg-success/15 text-success' : 'bg-danger/15 text-danger'">
           <ArrowUpRight v-if="change >= 0" class="h-3 w-3" /><ArrowDownRight v-else class="h-3 w-3" />{{ Math.abs(change) }}%
         </span>

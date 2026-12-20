@@ -16,8 +16,8 @@ function mapFeatured(business: DemoBusiness): HeroCard {
     alt: business.name,
     business: business.name,
     area: business.address || 'Lagos, Nigeria',
-    category: business.mode === 'services' ? 'Services' : business.mode === 'hybrid' ? 'Cakes & services' : 'Products',
-    service: business.mode === 'services' ? `${business.serviceCount || 0} services` : business.mode === 'hybrid' ? `${business.productCount || 0} products · ${business.serviceCount || 0} services` : `${business.productCount || 0} products`,
+    category: business.mode === 'services' ? 'Service business' : business.mode === 'hybrid' ? 'Services & products' : 'Products',
+    service: business.mode === 'services' ? `${business.serviceCount || 0} bookable services` : business.mode === 'hybrid' ? `${business.serviceCount || 0} services · ${business.productCount || 0} products` : `${business.productCount || 0} products`,
     price: business.startingPriceKobo ? `from ${formatNaira(business.startingPriceKobo)}` : '',
     rating: business.slug === 'just-steam-it' ? '5.0' : undefined,
     position: 'center',
@@ -27,7 +27,8 @@ function mapFeatured(business: DemoBusiness): HeroCard {
 async function loadFeatured() {
   try {
     const data = await publicApi.featuredBusinesses();
-    if (data?.length) cards.value = data.map(mapFeatured);
+    const serviceBusinesses = (data || []).filter((business) => business.mode === 'services');
+    if (serviceBusinesses.length) cards.value = serviceBusinesses.map(mapFeatured);
   } catch { /* keep the fallback */ }
   startTimer();
 }
@@ -57,7 +58,7 @@ onBeforeUnmount(() => { if (timer) clearInterval(timer); });
           <span class="inline-flex max-w-full items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-600 sm:tracking-[0.16em]"><span class="h-1.5 w-1.5 rounded-full bg-brand-500" /> For every service business · Lagos and beyond</span>
           <span class="inline-flex items-center gap-1.5 rounded-full bg-forest-900 px-3 py-1.5 text-[10px] font-bold text-white"><BadgeCheck class="h-3 w-3" /> Payment-first bookings</span>
         </div>
-        <h1 class="mt-6 max-w-3xl font-display text-[clamp(2.9rem,7vw,5.8rem)] font-bold leading-[0.91] tracking-[-0.06em] text-ink">Run your service business. Not your DMs.</h1>
+        <h1 class="mt-6 max-w-2xl font-display text-[clamp(2.55rem,5vw,4.7rem)] font-bold leading-[0.94] tracking-[-0.055em] text-ink">Run your service business. Not your DMs.</h1>
         <p class="mt-5 max-w-xl text-sm leading-relaxed text-muted sm:text-base">One link for your services, payments, customer records and team. Built for every service business — salons, laundry, repairs, cleaners, tutors, photographers, events and more. No more chasing bookings in chat.</p>
         <div class="mt-7 flex w-full flex-col gap-2 sm:flex-row">
           <BaseButton :to="auth.isAuthenticated ? '/app' : '/register'" size="lg" class="w-full sm:w-auto">{{ auth.isAuthenticated ? 'Open dashboard' : 'Set up your business free' }} <ArrowRight class="h-4 w-4" /></BaseButton>
@@ -77,14 +78,14 @@ onBeforeUnmount(() => { if (timer) clearInterval(timer); });
         <p class="mt-4 max-w-xl text-[11px] leading-relaxed text-muted">Ojaly is for every service business. Every booking becomes a customer, payment, receipt, review and a record that makes the next decision easier.</p>
       </div>
 
-      <div class="relative mx-auto w-full min-w-0 max-w-md [perspective:1200px] lg:max-w-none" @mouseenter="paused = true" @mouseleave="paused = false">
+      <div class="relative mx-auto w-full min-w-0 max-w-[520px] [perspective:1200px] lg:max-w-none" @mouseenter="paused = true" @mouseleave="paused = false">
         <div class="absolute -inset-2 rotate-2 rounded-[2.2rem] border-2 border-ink bg-brand-500" />
-        <div class="relative aspect-[4/5] overflow-hidden rounded-[2rem] border-2 border-ink bg-surface shadow-[8px_8px_0_0_#06231A]">
+        <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem] border-2 border-ink bg-surface shadow-[6px_6px_0_0_#06231A]">
           <div v-for="(card, index) in cards" :key="card.image" class="hero-card absolute inset-0 transition-all duration-700 ease-[cubic-bezier(.2,.8,.2,1)] [backface-visibility:hidden]" :class="{ 'hero-card-active': index === active }" :style="{ opacity: index === active ? 1 : index === (active + 1) % cards.length ? 0.45 : 0, transform: index === active ? 'rotateY(0deg) scale(1)' : index === (active + 1) % cards.length ? 'rotateY(10deg) scale(.96) translateX(18px)' : 'rotateY(-18deg) scale(.9) translateX(-22px)', zIndex: index === active ? 3 : index === (active + 1) % cards.length ? 2 : 1 }">
             <img :src="card.image" :alt="card.alt" class="h-full w-full bg-white" :class="card.imageClass" :style="{ objectPosition: card.position }">
             <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-forest-900/55 via-transparent to-transparent" />
             <div class="absolute left-3 top-3 flex gap-1.5"><span class="inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-bold text-forest-900"><BadgeCheck class="h-3 w-3 text-success" /> Verified</span><span v-if="card.rating" class="inline-flex items-center gap-1 rounded-full bg-forest-900/70 px-2.5 py-1 text-[9px] font-bold text-white"><Star class="h-3 w-3 fill-brand-300 text-brand-300" /> {{ card.rating }}</span></div>
-            <div class="absolute inset-x-3 bottom-3 rounded-xl bg-white p-3 text-forest-900 shadow-lg">
+            <div class="absolute inset-x-3 bottom-3 rounded-xl bg-white p-2.5 text-forest-900 shadow-lg">
               <div class="flex items-center justify-between gap-2"><div class="min-w-0"><p class="truncate text-xs font-bold text-forest-900">{{ card.business }}</p><p class="truncate text-[9px] text-forest-900/60">{{ card.category }} · {{ card.area }}</p></div><p class="shrink-0 text-[10px] font-bold text-brand-600">{{ card.price }}</p></div>
               <div class="mt-2 flex items-center gap-1.5 rounded-lg bg-forest-900/5 px-2 py-1.5 text-[9px] font-semibold text-forest-900/60"><CalendarCheck class="h-3 w-3 text-success" /> {{ card.service }} · real slot</div>
               <div class="mt-1.5 flex items-center gap-1.5 rounded-lg bg-forest-900 px-2 py-1.5 text-[9px] font-semibold text-white"><Receipt class="h-3 w-3 text-brand-300" /> Receipt + record created</div>
